@@ -3,7 +3,14 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 
-export default function BotaoSair() {
+type Props = {
+  className?: string
+}
+
+const ESTILO_PADRAO =
+  "rounded-md border border-[#604052] bg-[#321a29] px-3 py-1.5 text-xs font-bold text-[#fff9f3] transition-colors hover:bg-[#432335] disabled:opacity-60"
+
+export default function BotaoSair({ className = ESTILO_PADRAO }: Props) {
   const router = useRouter()
   const [saindo, setSaindo] = useState(false)
 
@@ -18,12 +25,7 @@ export default function BotaoSair() {
   }
 
   return (
-    <button
-      type="button"
-      onClick={sair}
-      disabled={saindo}
-      className="rounded-md border border-[#604052] bg-[#321a29] px-3 py-1.5 text-xs font-bold text-[#fff9f3] transition-colors hover:bg-[#432335] disabled:opacity-60"
-    >
+    <button type="button" onClick={sair} disabled={saindo} className={className}>
       {saindo ? "Saindo…" : "Sair"}
     </button>
   )
