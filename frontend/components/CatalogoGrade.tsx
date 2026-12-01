@@ -9,6 +9,7 @@ type Ordem = "recentes" | "antigos" | "titulo"
 
 type Props = {
     midias: MidiaResumo[]
+    generoInicial?: string
 }
 
 // Quantos cards desenhar por vez. O catálogo inteiro já está carregado (a busca e os filtros valem para todos),
@@ -28,9 +29,9 @@ function normalizar(texto: string) {
 const estiloCampo = "min-h-[42px] min-w-[150px] rounded-md border border-[#604052] bg-[#321a29] px-3 text-sm text-[#fff9f3] outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70]"
 const estiloRotulo = "text-[11px] font-extrabold text-[#d5bec8]"
 
-export default function CatalogoGrade({ midias }: Props) {
+export default function CatalogoGrade({ midias, generoInicial = "" }: Props) {
     const [busca, setBusca] = useState("")
-    const [genero, setGenero] = useState("")
+    const [genero, setGenero] = useState(generoInicial)
     const [ano, setAno] = useState("")
     const [ordem, setOrdem] = useState<Ordem>("recentes")
     // A digitação atualiza o campo na hora; a filtragem da grade vem logo em seguida, sem travar o teclado
@@ -64,7 +65,7 @@ export default function CatalogoGrade({ midias }: Props) {
         const lista = midias.filter(
             (m) =>
                 (!termo || titulosNormalizados.get(m.midiaId)!.includes(termo)) &&
-                (!genero || m.generos.includes(genero)) &&
+                (!genero || m.generos.some((g) => normalizar(g) === normalizar(genero))) &&
                 (!ano || anoDe(m.dataLancamento) === ano),
         )
 
