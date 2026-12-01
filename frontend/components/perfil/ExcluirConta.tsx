@@ -13,7 +13,7 @@ export default function ExcluirConta() {
             <button
                 type="button"
                 onClick={() => setConfirmando(true)}
-                className="self-start rounded-lg border border-[#f87171]/60 px-4 py-2.5 text-sm font-bold text-[#fca5a5] transition-colors hover:bg-[#f87171]/10"
+                className="self-start rounded-lg border border-erro/60 px-4 py-2.5 text-sm font-bold text-erro-claro transition-colors hover:bg-erro/10"
             >
                 Excluir minha conta
             </button>
@@ -22,7 +22,7 @@ export default function ExcluirConta() {
 
     return (
         <form action={acao} className="flex flex-col gap-4">
-            <p role="alert" className="text-sm font-semibold text-[#fff9f3]">
+            <p role="alert" className="text-sm font-semibold text-texto">
                 Tem certeza? Sua conta será apagada e você sairá da plataforma.
             </p>
 
@@ -32,7 +32,7 @@ export default function ExcluirConta() {
                 <button
                     type="submit"
                     disabled={pendente}
-                    className="rounded-lg bg-[#dc2626] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#b91c1c] disabled:opacity-60"
+                    className="rounded-lg bg-perigo px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-perigo-hover disabled:opacity-60"
                 >
                     {pendente ? "Excluindo…" : "Sim, excluir"}
                 </button>
@@ -40,7 +40,7 @@ export default function ExcluirConta() {
                     type="button"
                     onClick={() => setConfirmando(false)}
                     disabled={pendente}
-                    className="rounded-lg border border-[#604052] px-4 py-2.5 text-sm font-bold text-[#fff9f3] transition-colors hover:bg-[#432335]"
+                    className="rounded-lg border border-borda px-4 py-2.5 text-sm font-bold text-texto transition-colors hover:bg-superficie-hover"
                 >
                     Cancelar
                 </button>

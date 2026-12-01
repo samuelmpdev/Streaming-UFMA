@@ -8,7 +8,7 @@ type Props = {
 }
 
 const ESTILO_PADRAO =
-  "rounded-md border border-[#604052] bg-[#321a29] px-3 py-1.5 text-xs font-bold text-[#fff9f3] transition-colors hover:bg-[#432335] disabled:opacity-60"
+  "rounded-md border border-borda bg-superficie px-3 py-1.5 text-xs font-bold text-texto transition-colors hover:bg-superficie-hover disabled:opacity-60"
 
 export default function BotaoSair({ className = ESTILO_PADRAO }: Props) {
   const router = useRouter()

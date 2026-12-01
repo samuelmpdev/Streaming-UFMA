@@ -14,22 +14,22 @@ export default async function PerfilPage() {
   const usuario = resposta.ok ? resposta.dados : null
 
   return (
-    <main className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
+    <main className="min-h-screen bg-fundo text-texto">
       <div className="mx-auto w-full max-w-3xl px-4 pb-20 pt-10 sm:px-8">
-        <span className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#e9bd79]">
-          <span aria-hidden="true" className="h-0.5 w-5 bg-[#e9bd79]" />
+        <span className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-dourado">
+          <span aria-hidden="true" className="h-0.5 w-5 bg-dourado" />
           Minha conta
         </span>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Perfil</h1>
 
         {!usuario ? (
-          <p role="alert" className="mt-8 rounded-xl border border-[#604052] bg-[#321a29] p-6 text-sm text-[#d5bec8]">
+          <p role="alert" className="mt-8 rounded-xl border border-borda bg-superficie p-6 text-sm text-texto-suave">
             Não foi possível carregar seus dados agora. Recarregue a página em instantes.
           </p>
         ) : (
           <>
-            <p className="mt-3 text-[15px] text-[#d5bec8]">
-              Conectado como <strong className="text-[#fff9f3]">{usuario.email}</strong>
+            <p className="mt-3 text-[15px] text-texto-suave">
+              Conectado como <strong className="text-texto">{usuario.email}</strong>
             </p>
 
             <div className="mt-10 flex flex-col gap-6">
@@ -70,12 +70,12 @@ function Secao({
   return (
     <section
       aria-labelledby={`secao-${titulo}`}
-      className={`rounded-xl border bg-[#321a29] p-6 sm:p-8 ${perigo ? "border-[#f87171]/40" : "border-[#604052]"}`}
+      className={`rounded-xl border bg-superficie p-6 sm:p-8 ${perigo ? "border-erro/40" : "border-borda"}`}
     >
-      <h2 id={`secao-${titulo}`} className={`text-xl font-bold tracking-tight ${perigo ? "text-[#fca5a5]" : ""}`}>
+      <h2 id={`secao-${titulo}`} className={`text-xl font-bold tracking-tight ${perigo ? "text-erro-claro" : ""}`}>
         {titulo}
       </h2>
-      <p className="mb-6 mt-1 text-sm text-[#d5bec8]">{descricao}</p>
+      <p className="mb-6 mt-1 text-sm text-texto-suave">{descricao}</p>
       {children}
     </section>
   )

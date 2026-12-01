@@ -50,8 +50,8 @@ export default async function DetalhesMidiaPage({ params }: Props) {
     )
 
     return (
-        <main className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
-            <section className="relative overflow-hidden bg-[#351023]">
+        <main className="min-h-screen bg-fundo text-texto">
+            <section className="relative overflow-hidden bg-vinho">
                 {imagemFundo && (
                     <img
                         src={imagemFundo}
@@ -72,7 +72,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
                 <div className="relative mx-auto flex min-h-[480px] w-full max-w-[1470px] items-center px-4 sm:min-h-[510px] sm:px-8 lg:px-12">
                     <div className="max-w-[690px] py-10 sm:pb-20 sm:pt-16">
-                        <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-[#ebd7dc]">
+                        <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-texto-claro">
                             <Link href="/" className="hover:underline">
                                 Início
                             </Link>
@@ -81,13 +81,13 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                                 Catálogo
                             </Link>
                             <span aria-hidden="true">/</span>
-                            <span aria-current="page" className="font-semibold text-[#fff9f3]">
+                            <span aria-current="page" className="font-semibold text-texto">
                                 {midia.titulo}
                             </span>
                         </nav>
 
-                        <span className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#efd5aa]">
-                            <span aria-hidden="true" className="h-0.5 w-5 bg-[#efd5aa]" />
+                        <span className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-dourado-claro">
+                            <span aria-hidden="true" className="h-0.5 w-5 bg-dourado-claro" />
                             {rotulo}
                         </span>
 
@@ -95,7 +95,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                             {midia.titulo}
                         </h1>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs text-[#f5e1e4]">
+                        <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs text-texto-claro">
                             {ano && <strong className="text-white">{ano}</strong>}
                             {midia.generos.length > 0 && (
                                 <>
@@ -110,7 +110,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                                 </>
                             )}
                             {midia.classificacaoIndicativa && (
-                                <span className="rounded border border-[#f5e1e4]/40 px-1.5 py-0.5 text-[10px] font-extrabold">
+                                <span className="rounded border border-texto-claro/40 px-1.5 py-0.5 text-[10px] font-extrabold">
                                     {midia.classificacaoIndicativa}
                                 </span>
                             )}
@@ -119,14 +119,14 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                         <div className="mt-7 flex flex-wrap gap-3">
                             <Link
                                 href={`/assistir/${midia.midiaId}`}
-                                className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md bg-[#eac38b] px-5 text-[12px] font-extrabold text-[#421a2d] transition hover:-translate-y-0.5 hover:bg-[#f5d6a9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70] focus-visible:ring-offset-2 focus-visible:ring-offset-[#220b18]"
+                                className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md bg-botao px-5 text-[12px] font-extrabold text-botao-texto transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 focus-visible:ring-offset-vinho-escuro"
                             >
                                 <IconePlay />
                                 {midia.tipo === "Serie" ? "Assistir primeiro episódio" : "Assistir agora"}
                             </Link>
                             <Link
                                 href="/catalogo"
-                                className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md border border-[#ffedde]/45 bg-[#3f1527]/45 px-5 text-[12px] font-extrabold text-[#fffaf6] backdrop-blur transition hover:-translate-y-0.5 hover:bg-[#69243e]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70]"
+                                className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md border border-texto/45 bg-vinho/45 px-5 text-[12px] font-extrabold text-cabecalho backdrop-blur transition hover:-translate-y-0.5 hover:bg-vinho-claro/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                             >
                                 <IconeVoltar />
                                 Voltar ao catálogo
@@ -139,11 +139,11 @@ export default async function DetalhesMidiaPage({ params }: Props) {
             <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 sm:px-8 lg:px-12">
                 <div className="grid gap-6 pt-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] lg:gap-20 lg:pt-11">
                     <section>
-                        <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+                        <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
                             Sobre a produção
                         </span>
                         <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">Sinopse</h2>
-                        <p className="text-sm leading-[1.9] text-[#d5bec8]">
+                        <p className="text-sm leading-[1.9] text-texto-suave">
                             {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
                         </p>
 
@@ -153,10 +153,10 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                                 <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                                     {ficha.map(([rotuloFicha, valor]) => (
                                         <div key={rotuloFicha}>
-                                            <dt className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#b69ca8]">
+                                            <dt className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-texto-discreto">
                                                 {rotuloFicha}
                                             </dt>
-                                            <dd className="text-sm leading-relaxed text-[#ead9df]">{valor}</dd>
+                                            <dd className="text-sm leading-relaxed text-texto-claro">{valor}</dd>
                                         </div>
                                     ))}
                                 </dl>
@@ -166,7 +166,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
                     <aside
                         aria-label="Ficha técnica"
-                        className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-[#604052] pt-6 lg:block lg:space-y-5 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0"
+                        className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-borda pt-6 lg:block lg:space-y-5 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0"
                     >
                         <Fato rotulo="Tipo" valor={rotulo} />
                         <Fato rotulo={midia.generos.length > 1 ? "Gêneros" : "Gênero"} valor={midia.generos.join(", ") || "—"} />
@@ -181,7 +181,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
                 {relacionadas.length > 0 && (
                     <section aria-labelledby="titulo-relacionadas" className="mt-14">
-                        <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+                        <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
                             Mais para descobrir
                         </span>
                         <h2 id="titulo-relacionadas" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -204,7 +204,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 function Fato({ rotulo, valor }: { rotulo: string; valor: string }) {
     return (
         <div>
-            <strong className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#b69ca8]">
+            <strong className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-texto-discreto">
                 {rotulo}
             </strong>
             <span className="text-sm leading-relaxed">{valor}</span>
@@ -214,7 +214,7 @@ function Fato({ rotulo, valor }: { rotulo: string; valor: string }) {
 
 function Separador() {
     return (
-        <span aria-hidden="true" className="text-[#e9bd79]">
+        <span aria-hidden="true" className="text-dourado">
             •
         </span>
     )

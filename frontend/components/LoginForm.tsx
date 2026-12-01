@@ -61,7 +61,7 @@ export default function LoginForm({ contaCriada = false, destino }: LoginFormPro
       {contaCriada && !erros.geral && (
         <p
           role="status"
-          className="rounded-lg border border-[#e9bd79]/35 bg-[#e9bd79]/10 px-3 py-2 text-sm text-[#ffefdb]"
+          className="rounded-lg border border-dourado/35 bg-dourado/10 px-3 py-2 text-sm text-texto"
         >
           Conta criada com sucesso! Entre com seu e-mail e senha.
         </p>
@@ -89,7 +89,7 @@ export default function LoginForm({ contaCriada = false, destino }: LoginFormPro
       />
 
       {erros.geral && (
-        <p role="alert" className="text-sm text-[#f87171]">
+        <p role="alert" className="text-sm text-erro">
           {erros.geral}
         </p>
       )}
@@ -97,16 +97,16 @@ export default function LoginForm({ contaCriada = false, destino }: LoginFormPro
       <button
         type="submit"
         disabled={enviando}
-        className="mt-2 rounded-lg bg-[#eac38b] px-4 py-2.5 font-semibold text-[#421a2d] transition-colors hover:bg-[#f5d6a9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcb70] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 rounded-lg bg-botao px-4 py-2.5 font-semibold text-botao-texto transition-colors hover:bg-botao-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-not-allowed disabled:opacity-60"
       >
         {enviando ? "Entrando..." : "Entrar"}
       </button>
 
-      <p className="text-center text-sm text-[#d5bec8]">
+      <p className="text-center text-sm text-texto-suave">
         Ainda não tem conta?{" "}
         <Link
           href="/cadastro"
-          className="font-semibold text-[#e9bd79] hover:underline"
+          className="font-semibold text-dourado hover:underline"
         >
           Criar conta
         </Link>

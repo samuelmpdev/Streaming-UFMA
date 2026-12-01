@@ -44,7 +44,7 @@ export default function TrilhoMidias({ trilho, prioridade = false }: Props) {
         <section aria-labelledby={idTitulo} className="mt-12 first:mt-10">
             <div className="mb-5 flex items-end justify-between gap-4">
                 <div>
-                    <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
                         {trilho.subtitulo}
                     </span>
                     <h2 id={idTitulo} className="mt-1.5 text-2xl font-bold tracking-tight sm:text-[28px]">
@@ -53,7 +53,7 @@ export default function TrilhoMidias({ trilho, prioridade = false }: Props) {
                 </div>
                 <Link
                     href={linkVerTodos}
-                    className="inline-flex flex-none items-center gap-1.5 text-xs font-bold text-[#e9bd79] hover:underline"
+                    className="inline-flex flex-none items-center gap-1.5 text-xs font-bold text-dourado hover:underline"
                 >
                     Ver todos
                     <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 fill-none stroke-current" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -100,8 +100,9 @@ function BotaoSeta({
             onClick={aoClicar}
             disabled={!visivel}
             aria-label={`Rolar ${titulo} para a ${direcao === 1 ? "direita" : "esquerda"}`}
-            className={`absolute top-[37%] z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[#604052] bg-[#321a29] text-[#fff9f3] shadow-[0_18px_50px_rgba(17,4,12,.40)] transition-opacity hover:bg-[#432335] disabled:pointer-events-none disabled:opacity-0 md:grid ${direcao === 1 ? "-right-5" : "-left-5"
-                }`}
+            className={`absolute top-[37%] z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-borda bg-superficie text-texto shadow-[0_18px_50px_rgba(17,4,12,.40)] transition-opacity hover:bg-superficie-hover disabled:pointer-events-none disabled:opacity-0 md:grid ${
+                direcao === 1 ? "-right-5" : "-left-5"
+            }`}
         >
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-current" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d={direcao === 1 ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6"} />

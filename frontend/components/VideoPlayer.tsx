@@ -26,7 +26,7 @@ function ehArquivoDeVideo(src: string) {
 }
 
 const moldura =
-    "relative mx-auto aspect-video w-full max-w-[1120px] overflow-hidden rounded-md border border-[#76516b] bg-black shadow-[0_18px_50px_rgba(17,4,12,.40)] sm:rounded-xl"
+    "relative mx-auto aspect-video w-full max-w-[1120px] overflow-hidden rounded-md border border-borda-forte bg-black shadow-[0_18px_50px_rgba(17,4,12,.40)] sm:rounded-xl"
 
 export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
     const [carregou, setCarregou] = useState(false)
@@ -39,7 +39,7 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
                     <Capa poster={poster} />
                 </div>
                 <Aviso>
-                    <strong className="text-[#fff9f3]">Vídeo indisponível:</strong> esta produção ainda não tem um
+                    <strong className="text-texto">Vídeo indisponível:</strong> esta produção ainda não tem um
                     vídeo cadastrado.
                 </Aviso>
             </>
@@ -58,7 +58,7 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
                                 href={embed.urlPlayerUfma}
                                 target="_blank"
                                 rel="noopener"
-                                className="inline-flex min-h-[52px] items-center gap-3 rounded-md bg-[#eac38b] px-6 text-sm font-extrabold text-[#421a2d] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#f5d6a9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70]"
+                                className="inline-flex min-h-[52px] items-center gap-3 rounded-md bg-botao px-6 text-sm font-extrabold text-botao-texto shadow-lg transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                             >
                                 <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
                                     <path d="m8 5 12 7-12 7V5Z" />
@@ -67,7 +67,7 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
                                 <span aria-hidden="true">↗</span>
                             </a>
                         ) : (
-                            <p className="max-w-md text-sm font-bold text-[#fff9f3]">
+                            <p className="max-w-md text-sm font-bold text-texto">
                                 Este vídeo está temporariamente indisponível fora do UIRA.
                             </p>
                         )}
@@ -100,12 +100,12 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
                     />
                 </div>
                 <Aviso>
-                    Vídeo exibido pelo player do <strong className="text-[#fff9f3]">EduPlay (RNP)</strong>. Use o botão de tela
+                    Vídeo exibido pelo player do <strong className="text-texto">EduPlay (RNP)</strong>. Use o botão de tela
                     cheia no canto do player.
                     {embed?.liberado == null && embed?.urlPlayerUfma && (
                         <>
                             {" "}Se o vídeo não abrir,{" "}
-                            <a href={embed.urlPlayerUfma} target="_blank" rel="noopener" className="font-bold text-[#e9bd79] underline">
+                            <a href={embed.urlPlayerUfma} target="_blank" rel="noopener" className="font-bold text-dourado underline">
                                 assista no player da UFMA ↗
                             </a>
                             .
@@ -152,7 +152,7 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
                         href={src}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-md bg-[#eac38b] px-5 py-3 text-sm font-extrabold text-[#421a2d] hover:bg-[#f5d6a9]"
+                        className="rounded-md bg-botao px-5 py-3 text-sm font-extrabold text-botao-texto hover:bg-botao-hover"
                     >
                         Assistir na plataforma de origem ↗
                     </a>
@@ -168,7 +168,7 @@ export function PlayerCarregando({ poster }: { poster?: string | null }) {
         <div className={moldura}>
             <Capa poster={poster} />
             <div className="absolute inset-0 flex items-center justify-center" role="status">
-                <span className="h-12 w-12 animate-spin rounded-full border-4 border-[#e9bd79]/30 border-t-[#e9bd79]" />
+                <span className="h-12 w-12 animate-spin rounded-full border-4 border-dourado/30 border-t-dourado" />
                 <span className="sr-only">Carregando o player…</span>
             </div>
         </div>
@@ -176,7 +176,7 @@ export function PlayerCarregando({ poster }: { poster?: string | null }) {
 }
 
 function Capa({ poster }: { poster?: string | null }) {
-    if (!poster) return <div className="absolute inset-0 bg-[#1b1018]" />
+    if (!poster) return <div className="absolute inset-0 bg-fundo" />
     return (
         // eslint-disable-next-line @next/next/no-img-element -- só um fundo desfocado enquanto o player carrega
         <img src={poster} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-md" />
@@ -187,7 +187,7 @@ function Aviso({ children }: { children: React.ReactNode }) {
     return (
         <div
             role="status"
-            className="mx-auto mt-4 flex w-full max-w-[1120px] items-start gap-3 rounded-lg border border-[#604052] border-l-[3px] border-l-[#e9bd79] bg-[#321a29] px-5 py-4 text-[13px] leading-relaxed text-[#d5bec8] sm:items-center"
+            className="mx-auto mt-4 flex w-full max-w-[1120px] items-start gap-3 rounded-lg border border-borda border-l-[3px] border-l-dourado bg-superficie px-5 py-4 text-[13px] leading-relaxed text-texto-suave sm:items-center"
         >
             <IconeInfo />
             <span>{children}</span>
@@ -200,7 +200,7 @@ function IconeInfo() {
         <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className="h-[19px] w-[19px] flex-none fill-none stroke-[#e9bd79]"
+            className="h-[19px] w-[19px] flex-none fill-none stroke-dourado"
             strokeWidth={1.8}
             strokeLinecap="round"
         >

@@ -32,16 +32,16 @@ export default function Cabecalho() {
     if (SEM_CABECALHO.some((rota) => pathname.startsWith(rota))) return null
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[#e8d9d4] bg-[#fffaf6] shadow-[0_6px_20px_rgba(36,5,23,.09)]">
+        <header className="sticky top-0 z-50 border-b border-cabecalho-borda bg-cabecalho shadow-[0_6px_20px_rgba(36,5,23,.09)]">
             <div className="mx-auto flex h-[70px] w-full max-w-[1470px] items-center gap-6 px-4 sm:h-[84px] sm:px-8 lg:px-12">
                 <Link
                     href="/catalogo"
                     aria-label="UFMA Play — ir para o catálogo"
-                    className="flex-none rounded text-2xl font-black tracking-tight text-[#54203a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8e3459] focus-visible:ring-offset-2"
+                    className="flex-none rounded text-2xl font-black tracking-tight text-cabecalho-ativo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabecalho-foco focus-visible:ring-offset-2"
                 >
                     UFMA
-                    <span className="ml-1 text-[0.79em] tracking-wide text-[#a16f35]">
-                        PLAY<span className="text-[#671c3b]">.</span>
+                    <span className="ml-1 text-[0.79em] tracking-wide text-cabecalho-detalhe">
+                        PLAY<span className="text-cabecalho-ativo">.</span>
                     </span>
                 </Link>
 
@@ -53,9 +53,9 @@ export default function Cabecalho() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={ativo ? "page" : undefined}
-                                className={`relative flex h-full items-center text-[13px] font-bold transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-t after:bg-[#af8241] after:transition-opacity focus-visible:outline-none focus-visible:underline ${ativo
-                                        ? "text-[#5b1734] after:opacity-100"
-                                        : "text-[#694859] after:opacity-0 hover:text-[#5b1734]"
+                                className={`relative flex h-full items-center text-[13px] font-bold transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-t after:bg-cabecalho-detalhe after:transition-opacity focus-visible:outline-none focus-visible:underline ${ativo
+                                        ? "text-cabecalho-ativo after:opacity-100"
+                                        : "text-cabecalho-texto after:opacity-0 hover:text-cabecalho-ativo"
                                     }`}
                             >
                                 {item.rotulo}
@@ -65,7 +65,7 @@ export default function Cabecalho() {
                 </nav>
 
                 <div className="ml-auto flex items-center gap-2">
-                    <BotaoSair className="hidden rounded-md border border-[#e6d6d2] bg-[#fbf4ee] px-4 py-2 text-xs font-bold text-[#612b43] transition-colors hover:bg-[#f1e0dc] disabled:opacity-60 md:inline-flex" />
+                    <BotaoSair className="hidden rounded-md border border-cabecalho-borda bg-cabecalho-botao px-4 py-2 text-xs font-bold text-cabecalho-ativo transition-colors hover:bg-cabecalho-botao-hover disabled:opacity-60 md:inline-flex" />
 
                     <button
                         type="button"
@@ -73,7 +73,7 @@ export default function Cabecalho() {
                         aria-expanded={aberto}
                         aria-controls="menu-celular"
                         aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-                        className="grid h-10 w-10 place-items-center rounded-md border border-[#e6d6d2] bg-[#fbf4ee] text-[#612b43] md:hidden"
+                        className="grid h-10 w-10 place-items-center rounded-md border border-cabecalho-borda bg-cabecalho-botao text-cabecalho-ativo md:hidden"
                     >
                         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-current" strokeWidth={1.8} strokeLinecap="round">
                             {aberto ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
@@ -86,7 +86,7 @@ export default function Cabecalho() {
                 <nav
                     id="menu-celular"
                     aria-label="Navegação principal"
-                    className="flex flex-col border-t border-[#e8d9d4] bg-[#fffaf6] px-4 pb-5 pt-2 shadow-[0_19px_35px_rgba(47,9,27,.18)] md:hidden"
+                    className="flex flex-col border-t border-cabecalho-borda bg-cabecalho px-4 pb-5 pt-2 shadow-[0_19px_35px_rgba(47,9,27,.18)] md:hidden"
                 >
                     {ITENS.map((item) => {
                         const ativo = estaAtivo(pathname, item)
@@ -96,14 +96,14 @@ export default function Cabecalho() {
                                 href={item.href}
                                 onClick={() => setAberto(false)}
                                 aria-current={ativo ? "page" : undefined}
-                                className={`border-l-2 px-3 py-3 text-sm font-bold ${ativo ? "border-[#b98641] text-[#4d102b]" : "border-transparent text-[#58243b]"
+                                className={`border-l-2 px-3 py-3 text-sm font-bold ${ativo ? "border-cabecalho-detalhe text-cabecalho-ativo" : "border-transparent text-cabecalho-texto"
                                     }`}
                             >
                                 {item.rotulo}
                             </Link>
                         )
                     })}
-                    <BotaoSair className="mt-2 rounded-md border border-[#e6d6d2] bg-[#fbf4ee] px-3 py-3 text-left text-sm font-bold text-[#612b43] disabled:opacity-60" />
+                    <BotaoSair className="mt-2 rounded-md border border-cabecalho-borda bg-cabecalho-botao px-3 py-3 text-left text-sm font-bold text-cabecalho-ativo disabled:opacity-60" />
                 </nav>
             )}
         </header>

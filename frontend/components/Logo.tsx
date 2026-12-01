@@ -10,7 +10,7 @@ export default function Logo() {
         height={88}
         priority
       />
-      <span className="text-4xl font-bold tracking-tight text-[#e9bd79]">
+      <span className="text-4xl font-bold tracking-tight text-dourado">
         UiRA
       </span>
     </div>
