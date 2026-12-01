@@ -53,11 +53,10 @@ export default function Cabecalho() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={ativo ? "page" : undefined}
-                                className={`relative flex h-full items-center text-[13px] font-bold transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-t after:bg-[#af8241] after:transition-opacity focus-visible:outline-none focus-visible:underline ${
-                                    ativo
+                                className={`relative flex h-full items-center text-[13px] font-bold transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-t after:bg-[#af8241] after:transition-opacity focus-visible:outline-none focus-visible:underline ${ativo
                                         ? "text-[#5b1734] after:opacity-100"
                                         : "text-[#694859] after:opacity-0 hover:text-[#5b1734]"
-                                }`}
+                                    }`}
                             >
                                 {item.rotulo}
                             </Link>
@@ -97,9 +96,8 @@ export default function Cabecalho() {
                                 href={item.href}
                                 onClick={() => setAberto(false)}
                                 aria-current={ativo ? "page" : undefined}
-                                className={`border-l-2 px-3 py-3 text-sm font-bold ${
-                                    ativo ? "border-[#b98641] text-[#4d102b]" : "border-transparent text-[#58243b]"
-                                }`}
+                                className={`border-l-2 px-3 py-3 text-sm font-bold ${ativo ? "border-[#b98641] text-[#4d102b]" : "border-transparent text-[#58243b]"
+                                    }`}
                             >
                                 {item.rotulo}
                             </Link>
