@@ -11,13 +11,7 @@ Na raiz do projeto, crie seu arquivo de ambiente a partir do exemplo:
 cp .env.example .env
 ```
 
-Edite `.env` e configure:
-
-- `DATABASE_URL`
-- `DATABASE_USERNAME` 
-- `DATABASE_PASSWORD`
-- `JWT_SECRET`
-
+Edite `.env` e configure as variáveis sem valor
 Use o `.env.example` como base e altere: `DATABASE_PASSWORD` e `JWT_SECRET`
 
 ## Iniciar em desenvolvimento
