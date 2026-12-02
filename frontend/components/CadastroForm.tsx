@@ -110,7 +110,7 @@ export default function CadastroForm() {
       />
 
       {erros.geral && (
-        <p role="alert" className="text-sm text-[#f87171]">
+        <p role="alert" className="text-sm text-erro">
           {erros.geral}
         </p>
       )}
@@ -118,16 +118,16 @@ export default function CadastroForm() {
       <button
         type="submit"
         disabled={enviando}
-        className="mt-2 rounded-lg bg-[#eac38b] px-4 py-2.5 font-semibold text-[#421a2d] transition-colors hover:bg-[#f5d6a9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffcb70] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 rounded-lg bg-botao px-4 py-2.5 font-semibold text-botao-texto transition-colors hover:bg-botao-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-not-allowed disabled:opacity-60"
       >
         {enviando ? "Criando conta..." : "Criar conta"}
       </button>
 
-      <p className="text-center text-sm text-[#d5bec8]">
+      <p className="text-center text-sm text-texto-suave">
         Já tem conta?{" "}
         <Link
           href="/login"
-          className="font-semibold text-[#e9bd79] hover:underline"
+          className="font-semibold text-dourado hover:underline"
         >
           Entrar
         </Link>

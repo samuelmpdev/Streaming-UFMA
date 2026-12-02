@@ -14,7 +14,7 @@ export default function CampoFormulario({
 }: CampoFormularioProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-[#fff9f3]">
+      <label htmlFor={id} className="text-sm font-medium text-texto">
         {rotulo}
       </label>
       <input
@@ -22,15 +22,15 @@ export default function CampoFormulario({
         name={id}
         aria-invalid={erro ? true : undefined}
         aria-describedby={erro ? `${id}-erro` : undefined}
-        className={`rounded-lg border bg-[#1b1018] px-3 py-2.5 text-[#fff9f3] outline-none transition-colors placeholder:text-[#b69ca8] focus:ring-2 focus:ring-[#ffcb70]/30 ${
+        className={`rounded-lg border bg-fundo px-3 py-2.5 text-texto outline-none transition-colors placeholder:text-texto-discreto focus:ring-2 focus:ring-foco/30 ${
           erro
-            ? "border-[#f87171]"
-            : "border-[#604052] focus:border-[#e9bd79]"
+            ? "border-erro"
+            : "border-borda focus:border-dourado"
         }`}
         {...props}
       />
       {erro && (
-        <p id={`${id}-erro`} className="text-sm text-[#f87171]">
+        <p id={`${id}-erro`} className="text-sm text-erro">
           {erro}
         </p>
       )}

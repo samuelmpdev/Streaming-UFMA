@@ -19,9 +19,9 @@ export default function MidiaCard({ midia, prioridade = false }: Props) {
         <Link
             href={`/catalogo/${midia.midiaId}`}
             aria-label={`Conhecer ${midia.titulo}, ${rotulo}${ano ? ` de ${ano}` : ""}`}
-            className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70] focus-visible:ring-offset-4 focus-visible:ring-offset-[#1b1018]"
+            className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-4 focus-visible:ring-offset-fundo"
         >
-            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[#321a29] shadow-lg ring-1 ring-inset ring-[#e9bd79]/20 transition-transform duration-200 group-hover:-translate-y-1">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-superficie shadow-lg ring-1 ring-inset ring-dourado/20 transition-transform duration-200 group-hover:-translate-y-1">
                 {midia.urlPoster ? (
                     // eslint-disable-next-line @next/next/no-img-element -- pôster já vem otimizado do bucket
                     <img
@@ -35,18 +35,18 @@ export default function MidiaCard({ midia, prioridade = false }: Props) {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                 ) : (
-                    <div className="flex h-full items-center justify-center p-4 text-center text-lg font-bold leading-snug text-[#e9bd79]">
+                    <div className="flex h-full items-center justify-center p-4 text-center text-lg font-bold leading-snug text-dourado">
                         {midia.titulo}
                     </div>
                 )}
 
-                <span className="absolute left-3 top-3 rounded border border-[#ffe9bc]/25 bg-[#360f24]/90 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-[#ffefdb]">
+                <span className="absolute left-3 top-3 rounded border border-dourado-claro/25 bg-vinho/90 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-texto">
                     {rotulo}
                 </span>
             </div>
 
             <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug">{midia.titulo}</h3>
-            {detalhes && <p className="mt-1 line-clamp-1 text-xs text-[#d5bec8]">{detalhes}</p>}
+            {detalhes && <p className="mt-1 line-clamp-1 text-xs text-texto-suave">{detalhes}</p>}
         </Link>
     )
 }

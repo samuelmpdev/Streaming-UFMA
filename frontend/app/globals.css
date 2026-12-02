@@ -1,34 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --background: #1b1018;
-  --foreground: #ffefdb;
+@theme {
+  --color-fundo: #1b1018;
+  --color-fundo-elevado: #2a1622; /* faixas e esqueletos de carregamento */
+  --color-superficie: #321a29; /* cards, campos, caixas */
+  --color-superficie-hover: #432335;
 
-  --cor-primaria: #e9bd79;
-  --sobre-primaria: #1b1018;
-  --superficie: #321a29;
-  --borda: rgb(233 189 121 / 0.2);
-  --texto-suave: #d5bec8;
-  --erro: #f87171;
-}
+  /* Vinhos usados nos heros e nas etiquetas sobre imagem */
+  --color-vinho-escuro: #220b18;
+  --color-vinho: #351023;
+  --color-vinho-claro: #69243e;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-sobre-primaria: var(--sobre-primaria);
+  /* Bordas */
+  --color-borda: #604052;
+  --color-borda-forte: #76516b;
+
+  /* Textos */
+  --color-texto: #fff9f3; /* principal */
+  --color-texto-claro: #f5e1e4; /* sobre os heros com imagem */
+  --color-texto-suave: #d5bec8; /* secundário */
+  --color-texto-discreto: #b69ca8; /* rótulos e placeholders */
+
+  /* Destaques */
+  --color-dourado: #e9bd79;
+  --color-dourado-claro: #efd5aa;
+  --color-foco: #ffcb70; /* anel de foco do teclado */
+
+  /* Botão principal */
+  --color-botao: #eac38b;
+  --color-botao-hover: #f5d6a9;
+  --color-botao-texto: #421a2d;
+
+  /* Estados */
+  --color-erro: #f87171;
+  --color-erro-claro: #fca5a5;
+  --color-perigo: #dc2626; /* botão de ação destrutiva */
+  --color-perigo-hover: #b91c1c;
+  --color-sucesso: #86efac;
+
+  /* Cabeçalho (claro, como no protótipo) */
+  --color-cabecalho: #fffaf6;
+  --color-cabecalho-borda: #e6d6d2;
+  --color-cabecalho-botao: #fbf4ee;
+  --color-cabecalho-botao-hover: #f1e0dc;
+  --color-cabecalho-texto: #694859;
+  --color-cabecalho-ativo: #5b1734;
+  --color-cabecalho-detalhe: #af8241;
+  --color-cabecalho-foco: #8e3459;
+
+  /* Fontes */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-fundo);
+  color: var(--color-texto);
   font-family: Arial, Helvetica, sans-serif;
 }

@@ -9,6 +9,7 @@ type Ordem = "recentes" | "antigos" | "titulo"
 
 type Props = {
     midias: MidiaResumo[]
+    generoInicial?: string
 }
 
 // Quantos cards desenhar por vez. O catálogo inteiro já está carregado (a busca e os filtros valem para todos),
@@ -25,12 +26,12 @@ function normalizar(texto: string) {
     return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 }
 
-const estiloCampo = "min-h-[42px] min-w-[150px] rounded-md border border-[#604052] bg-[#321a29] px-3 text-sm text-[#fff9f3] outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70]"
-const estiloRotulo = "text-[11px] font-extrabold text-[#d5bec8]"
+const estiloCampo = "min-h-[42px] min-w-[150px] rounded-md border border-borda bg-superficie px-3 text-sm text-texto outline-none focus-visible:ring-2 focus-visible:ring-foco"
+const estiloRotulo = "text-[11px] font-extrabold text-texto-suave"
 
-export default function CatalogoGrade({ midias }: Props) {
+export default function CatalogoGrade({ midias, generoInicial = "" }: Props) {
     const [busca, setBusca] = useState("")
-    const [genero, setGenero] = useState("")
+    const [genero, setGenero] = useState(generoInicial)
     const [ano, setAno] = useState("")
     const [ordem, setOrdem] = useState<Ordem>("recentes")
     // A digitação atualiza o campo na hora; a filtragem da grade vem logo em seguida, sem travar o teclado
@@ -64,7 +65,7 @@ export default function CatalogoGrade({ midias }: Props) {
         const lista = midias.filter(
             (m) =>
                 (!termo || titulosNormalizados.get(m.midiaId)!.includes(termo)) &&
-                (!genero || m.generos.includes(genero)) &&
+                (!genero || m.generos.some((g) => normalizar(g) === normalizar(genero))) &&
                 (!ano || anoDe(m.dataLancamento) === ano),
         )
 
@@ -114,7 +115,7 @@ export default function CatalogoGrade({ midias }: Props) {
         <>
             <section
                 aria-label="Filtrar catálogo"
-                className="mt-8 flex flex-col gap-4 border-y border-[#604052] py-5 sm:flex-row sm:items-end sm:justify-between"
+                className="mt-8 flex flex-col gap-4 border-y border-borda py-5 sm:flex-row sm:items-end sm:justify-between"
             >
                 <div className="flex flex-wrap gap-3">
                     <div className="flex flex-1 flex-col gap-1.5 sm:flex-none">
@@ -128,7 +129,7 @@ export default function CatalogoGrade({ midias }: Props) {
                             placeholder="Digite um título"
                             value={busca}
                             onChange={(e) => setBusca(e.target.value)}
-                            className={`${estiloCampo} placeholder:text-[#b69ca8]`}
+                            className={`${estiloCampo} placeholder:text-texto-discreto`}
                         />
                     </div>
 
@@ -187,7 +188,7 @@ export default function CatalogoGrade({ midias }: Props) {
                     </div>
                 </div>
 
-                <span role="status" aria-live="polite" className="whitespace-nowrap text-xs font-bold text-[#d5bec8]">
+                <span role="status" aria-live="polite" className="whitespace-nowrap text-xs font-bold text-texto-suave">
                     {filtradas.length} {filtradas.length === 1 ? "produção encontrada" : "produções encontradas"}
                 </span>
             </section>
@@ -205,7 +206,7 @@ export default function CatalogoGrade({ midias }: Props) {
                             <button
                                 type="button"
                                 onClick={() => setBlocos({ chave: chaveFiltros, quantidade: quantidade + CARDS_POR_BLOCO })}
-                                className="rounded-md border border-[#604052] bg-[#321a29] px-5 py-3 text-sm font-bold text-[#fff9f3] transition-colors hover:bg-[#432335]"
+                                className="rounded-md border border-borda bg-superficie px-5 py-3 text-sm font-bold text-texto transition-colors hover:bg-superficie-hover"
                             >
                                 Mostrar mais ({filtradas.length - quantidade} restantes)
                             </button>
@@ -213,15 +214,15 @@ export default function CatalogoGrade({ midias }: Props) {
                     )}
                 </>
             ) : (
-                <div className="mt-7 flex flex-col items-center gap-2 rounded-xl border border-dashed border-[#604052] px-5 py-20 text-center text-[#d5bec8]">
-                    <h2 className="text-2xl font-bold text-[#fff9f3]">Nenhum resultado encontrado</h2>
+                <div className="mt-7 flex flex-col items-center gap-2 rounded-xl border border-dashed border-borda px-5 py-20 text-center text-texto-suave">
+                    <h2 className="text-2xl font-bold text-texto">Nenhum resultado encontrado</h2>
                     <p className="max-w-sm text-sm leading-relaxed">
                         Tente outro termo ou altere os filtros para descobrir mais produções.
                     </p>
                     <button
                         type="button"
                         onClick={limparFiltros}
-                        className="mt-3 rounded-md border border-[#604052] bg-[#321a29] px-5 py-3 text-sm font-bold text-[#fff9f3] transition-colors hover:bg-[#432335]"
+                        className="mt-3 rounded-md border border-borda bg-superficie px-5 py-3 text-sm font-bold text-texto transition-colors hover:bg-superficie-hover"
                     >
                         Limpar filtros
                     </button>
