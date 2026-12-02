@@ -53,15 +53,10 @@ export default async function DetalhesMidiaPage({ params }: Props) {
     )
 
     return (
-<<<<<<< HEAD
-        <main className="min-h-screen bg-fundo text-texto">
-            <section className="relative overflow-hidden bg-vinho">
-=======
         <div className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
             <BarraNavegacao />
             <main>
                 <section className="relative overflow-hidden bg-[#351023]">
->>>>>>> 353fedf (feat: minha lista)
                 {imagemFundo && (
                     <img
                         src={imagemFundo}
@@ -149,32 +144,6 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
             <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 sm:px-8 lg:px-12">
                 <div className="grid gap-6 pt-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] lg:gap-20 lg:pt-11">
-<<<<<<< HEAD
-                    <section>
-                        <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
-                            Sobre a produção
-                        </span>
-                        <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">Sinopse</h2>
-                        <p className="text-sm leading-[1.9] text-texto-suave">
-                            {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
-                        </p>
-
-                        {ficha.length > 0 && (
-                            <>
-                                <h2 className="mb-4 mt-10 text-2xl font-bold tracking-tight">Ficha técnica</h2>
-                                <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                                    {ficha.map(([rotuloFicha, valor]) => (
-                                        <div key={rotuloFicha}>
-                                            <dt className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-texto-discreto">
-                                                {rotuloFicha}
-                                            </dt>
-                                            <dd className="text-sm leading-relaxed text-texto-claro">{valor}</dd>
-                                        </div>
-                                    ))}
-                                </dl>
-                            </>
-                        )}
-=======
                     <section className="space-y-8">
                         <AvaliacaoEstrelas midiaId={midia.midiaId} />
 
@@ -182,12 +151,33 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                             <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
                                 Sobre a produção
                             </span>
-                            <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">Sinopse</h2>
+                            <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">
+                                Sinopse
+                            </h2>
                             <p className="text-sm leading-[1.9] text-[#d5bec8]">
                                 {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
                             </p>
                         </div>
->>>>>>> 353fedf (feat: minha lista)
+
+                        {ficha.length > 0 && (
+                            <>
+                                <h2 className="mb-4 mt-10 text-2xl font-bold tracking-tight">
+                                    Ficha técnica
+                                </h2>
+                                <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                                    {ficha.map(([rotuloFicha, valor]) => (
+                                        <div key={rotuloFicha}>
+                                            <dt className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-texto-discreto">
+                                                {rotuloFicha}
+                                            </dt>
+                                            <dd className="text-sm leading-relaxed text-texto-claro">
+                                                {valor}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            </>
+                        )}
                     </section>
 
                     <aside

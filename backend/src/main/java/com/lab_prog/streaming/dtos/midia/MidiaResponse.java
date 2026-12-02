@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.hibernate.Hibernate;
 
+import com.lab_prog.streaming.model.entities.ConteudoAssistivel;
 import com.lab_prog.streaming.model.entities.Midia;
 import com.lab_prog.streaming.model.entities.StatusMidia;
 
@@ -28,6 +29,16 @@ public record MidiaResponse(
 ) {
     /** Converte uma entidade Midia para o DTO de resposta. */
     public static MidiaResponse from(Midia midia) {
+
+        Integer duracaoSegundos = null;
+        String urlVideo = null;
+
+        // Filmes e episódios possuem conteúdo assistível.
+        if (midia instanceof ConteudoAssistivel conteudo) {
+            duracaoSegundos = conteudo.getDuracaoSegundos();
+            urlVideo = conteudo.getUrl();
+        }
+
         return new MidiaResponse(
                 midia.getMidiaId(),
                 Hibernate.getClass(midia).getSimpleName(),
@@ -36,7 +47,12 @@ public record MidiaResponse(
                 midia.getDataLancamento(),
                 midia.getUrlPoster(),
                 midia.getGeneros() != null ? List.copyOf(midia.getGeneros()) : List.of(),
-                midia.getStatus()
+                midia.getStatus(),
+                duracaoSegundos,
+                urlVideo,
+                midia.getClassificacaoIndicativa(),
+                midia.getUf(),
+                midia.getFichaTecnica() != null ? midia.getFichaTecnica() : Map.of()
         );
     }
 }
