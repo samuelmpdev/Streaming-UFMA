@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.hibernate.Hibernate;
+
+import com.lab_prog.streaming.model.entities.Midia;
 import com.lab_prog.streaming.model.entities.StatusMidia;
 
 public record MidiaResponse(
@@ -23,4 +26,17 @@ public record MidiaResponse(
         String uf,
         Map<String, String> fichaTecnica
 ) {
+    /** Converte uma entidade Midia para o DTO de resposta. */
+    public static MidiaResponse from(Midia midia) {
+        return new MidiaResponse(
+                midia.getMidiaId(),
+                Hibernate.getClass(midia).getSimpleName(),
+                midia.getTitulo(),
+                midia.getSinopse(),
+                midia.getDataLancamento(),
+                midia.getUrlPoster(),
+                midia.getGeneros() != null ? List.copyOf(midia.getGeneros()) : List.of(),
+                midia.getStatus()
+        );
+    }
 }

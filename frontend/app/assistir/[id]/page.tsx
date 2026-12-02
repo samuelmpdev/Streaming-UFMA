@@ -4,6 +4,9 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import VideoPlayer, { PlayerCarregando } from "@/components/VideoPlayer";
+import AvaliacaoEstrelas from "@/components/AvaliacaoEstrelas";
+import BarraNavegacao from "@/components/BarraNavegacao";
+import BotoesListaMidia from "@/components/BotoesListaMidia";
 import { carregarMidia } from "@/lib/carregar-midias";
 import { consultarEmbed } from "@/lib/eduplay";
 import { anoDe, formatarDuracaoSegundos, rotuloTipo } from "@/lib/formatar";
@@ -31,46 +34,57 @@ export default async function AssistirPage({ params }: Props) {
   const linkDetalhes = `/catalogo/${midia.midiaId}`
 
   return (
-    <main className="min-h-screen bg-fundo text-texto">
-      <section className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-12">
-        <div className="mb-6 flex items-start justify-between gap-4 sm:items-center">
-          <div>
-            <Link
-              href={linkDetalhes}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-dourado hover:underline"
-            >
-              <IconeVoltar />
-              Voltar para detalhes
-            </Link>
-            <h1 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">{midia.titulo}</h1>
-            <p className="mt-1.5 text-xs text-texto-suave">
-              {[rotulo, ano, duracao].filter(Boolean).join(" · ")}
-            </p>
-          </div>
-        </div>
-
-        {/* A página aparece na hora; só o quadro do player espera a resposta do EduPlay */}
-        <Suspense fallback={<PlayerCarregando poster={midia.urlPoster} />}>
-          <PlayerDoFilme midia={midia} />
-        </Suspense>
-
-        <div className="mx-auto mt-2 flex w-full max-w-[1120px] flex-col items-start justify-between gap-4 border-b border-borda py-6 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-xl font-bold tracking-tight">{midia.titulo}</h2>
-            <p className="mt-1.5 text-[13px] text-texto-suave">
-              {[...midia.generos, ano].filter(Boolean).join(" · ")}
-            </p>
+    <>
+      <BarraNavegacao />
+      <main className="min-h-screen bg-fundo text-texto">
+        <section className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-12">
+          <div className="mb-6 flex items-start justify-between gap-4 sm:items-center">
+            <div>
+              <Link
+                href={linkDetalhes}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-dourado hover:underline"
+              >
+                <IconeVoltar />
+                Voltar para detalhes
+              </Link>
+              <h1 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">{midia.titulo}</h1>
+              <p className="mt-1.5 text-xs text-texto-suave">
+                {[rotulo, ano, duracao].filter(Boolean).join(" · ")}
+              </p>
+            </div>
           </div>
 
-          <Link
-            href={linkDetalhes}
-            className="inline-flex min-h-[39px] items-center rounded-md border border-borda bg-superficie px-4 text-[13px] font-bold text-texto transition-colors hover:bg-superficie-hover"
-          >
-            Ver sinopse e ficha técnica
-          </Link>
-        </div>
-      </section>
-    </main>
+          {/* A página aparece na hora; só o quadro do player espera a resposta do EduPlay */}
+          <Suspense fallback={<PlayerCarregando poster={midia.urlPoster} />}>
+            <PlayerDoFilme midia={midia} />
+          </Suspense>
+
+          <div className="mx-auto mt-2 flex w-full max-w-[1120px] flex-col gap-6 border-b border-borda py-6">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-xl font-bold tracking-tight">{midia.titulo}</h2>
+                <p className="mt-1.5 text-[13px] text-texto-suave">
+                  {[...midia.generos, ano].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-start gap-3">
+                <BotoesListaMidia midiaId={midia.midiaId} compacto />
+
+                <Link
+                  href={linkDetalhes}
+                  className="inline-flex min-h-[39px] items-center rounded-md border border-borda bg-superficie px-4 text-[13px] font-bold text-texto transition-colors hover:bg-superficie-hover"
+                >
+                  Ver sinopse e ficha técnica
+                </Link>
+              </div>
+            </div>
+
+            <AvaliacaoEstrelas midiaId={midia.midiaId} compacto />
+          </div>
+        </section>
+      </main>
+    </>
   )
 }
 

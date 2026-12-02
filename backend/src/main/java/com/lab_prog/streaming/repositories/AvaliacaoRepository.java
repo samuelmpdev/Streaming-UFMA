@@ -1,5 +1,6 @@
 package com.lab_prog.streaming.repositories;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,4 +17,7 @@ public interface AvaliacaoRepository extends JpaRepository<Avaliacao, AvaliacaoI
 
     @Query("select count(a) from Avaliacao a where a.id.midiaId = :midiaId")
     long totalPorMidia(@Param("midiaId") UUID midiaId);
+
+    @Query("select a from Avaliacao a where a.id.userId = :userId order by a.avaliadoEm desc")
+    List<Avaliacao> listarPorUsuario(@Param("userId") UUID userId);
 }

@@ -50,7 +50,8 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/contents",
-                                "/contents/**")
+                                "/contents/**",
+                                "/avaliacoes/midia/*")
                         .permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(

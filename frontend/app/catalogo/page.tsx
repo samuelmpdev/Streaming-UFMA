@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+<<<<<<< HEAD
 import { connection } from "next/server";
+=======
+import BarraNavegacao from "@/components/BarraNavegacao";
+>>>>>>> 353fedf (feat: minha lista)
 import CatalogoGrade from "@/components/CatalogoGrade";
 import TrilhoMidias from "@/components/TrilhoMidias";
 import { carregarMidias } from "@/lib/carregar-midias";
@@ -26,9 +30,16 @@ export default async function CatalogoPage({ searchParams }: Props) {
   const trilhos = montarTrilhos(resumos)
 
   return (
+<<<<<<< HEAD
     <main className="min-h-screen bg-fundo text-texto">
       <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-10 sm:px-8 lg:px-12">
         <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-texto-suave">
+=======
+    <div className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
+      <BarraNavegacao />
+      <main className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-10 sm:px-8 lg:px-12">
+        <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-[#d5bec8]">
+>>>>>>> 353fedf (feat: minha lista)
           <Link href="/" className="hover:underline">
             Início
           </Link>
@@ -48,6 +59,7 @@ export default async function CatalogoPage({ searchParams }: Props) {
           Filmes, séries, documentários e curtas com diferentes olhares sobre cultura, cidade e pertencimento.
         </p>
 
+<<<<<<< HEAD
         {trilhos.map((trilho, i) => (
           <TrilhoMidias key={trilho.titulo} trilho={trilho} prioridade={i === 0} />
         ))}
@@ -64,5 +76,10 @@ export default async function CatalogoPage({ searchParams }: Props) {
         </section>
       </div>
     </main>
+=======
+        <CatalogoGrade midias={midias} />
+      </main>
+    </div>
+>>>>>>> 353fedf (feat: minha lista)
   )
 }

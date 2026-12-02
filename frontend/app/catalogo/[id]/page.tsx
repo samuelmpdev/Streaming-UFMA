@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AvaliacaoEstrelas from "@/components/AvaliacaoEstrelas";
+import BarraNavegacao from "@/components/BarraNavegacao";
+import BotoesListaMidia from "@/components/BotoesListaMidia";
 import MidiaCard from "@/components/MidiaCard";
 import { carregarMidia, carregarMidias } from "@/lib/carregar-midias";
 import { anoDe, formatarDuracaoSegundos, ROTULOS_FICHA, rotuloTipo } from "@/lib/formatar";
@@ -50,8 +53,15 @@ export default async function DetalhesMidiaPage({ params }: Props) {
     )
 
     return (
+<<<<<<< HEAD
         <main className="min-h-screen bg-fundo text-texto">
             <section className="relative overflow-hidden bg-vinho">
+=======
+        <div className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
+            <BarraNavegacao />
+            <main>
+                <section className="relative overflow-hidden bg-[#351023]">
+>>>>>>> 353fedf (feat: minha lista)
                 {imagemFundo && (
                     <img
                         src={imagemFundo}
@@ -116,7 +126,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                             )}
                         </div>
 
-                        <div className="mt-7 flex flex-wrap gap-3">
+                        <div className="mt-7 flex flex-wrap items-start gap-3">
                             <Link
                                 href={`/assistir/${midia.midiaId}`}
                                 className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md bg-botao px-5 text-[12px] font-extrabold text-botao-texto transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 focus-visible:ring-offset-vinho-escuro"
@@ -124,6 +134,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                                 <IconePlay />
                                 {midia.tipo === "Serie" ? "Assistir primeiro episódio" : "Assistir agora"}
                             </Link>
+                            <BotoesListaMidia midiaId={midia.midiaId} />
                             <Link
                                 href="/catalogo"
                                 className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md border border-texto/45 bg-vinho/45 px-5 text-[12px] font-extrabold text-cabecalho backdrop-blur transition hover:-translate-y-0.5 hover:bg-vinho-claro/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
@@ -138,6 +149,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
             <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 sm:px-8 lg:px-12">
                 <div className="grid gap-6 pt-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] lg:gap-20 lg:pt-11">
+<<<<<<< HEAD
                     <section>
                         <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
                             Sobre a produção
@@ -162,6 +174,20 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                                 </dl>
                             </>
                         )}
+=======
+                    <section className="space-y-8">
+                        <AvaliacaoEstrelas midiaId={midia.midiaId} />
+
+                        <div>
+                            <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+                                Sobre a produção
+                            </span>
+                            <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">Sinopse</h2>
+                            <p className="text-sm leading-[1.9] text-[#d5bec8]">
+                                {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
+                            </p>
+                        </div>
+>>>>>>> 353fedf (feat: minha lista)
                     </section>
 
                     <aside
@@ -196,7 +222,8 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                     </section>
                 )}
             </div>
-        </main>
+            </main>
+        </div>
     )
 }
 
