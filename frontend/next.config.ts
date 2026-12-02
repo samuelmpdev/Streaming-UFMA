@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+// A página inicial ("/") é decidida no proxy.ts: catálogo para quem está logado, login para quem não está.
+const nextConfig: NextConfig = {};
 
 export default nextConfig;
