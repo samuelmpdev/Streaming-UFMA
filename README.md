@@ -74,3 +74,13 @@ O script roda duas etapas, que também podem ser chamadas separadas:
 Rodar de novo é seguro e rápido. O crawler só visita de novo a página e só reenvia o pôster dos filmes que mudaram, e o importador só regrava os filmes cujo conteúdo mudou. Nada é apagado: se o UIRA sair do ar ou tirar um filme, ele continua no nosso banco. Se o UIRA devolver um catálogo vazio ou bem menor que o da última vez, o crawler para sem alterar nada.
 
 No `docker compose up`, o serviço `crawler` só confere o acesso (login e quantidade de filmes) e termina. Ele não faz a extração completa.
+
+## CI/CD
+
+O GitHub Actions (`.github/workflows/ci-cd.yml`) roda em todo PR para a `main` e em todo push nela:
+
+- **Backend:** `./mvnw verify`, que compila e roda os testes com H2 (não precisa de banco)
+- **Frontend:** `pnpm lint` e `pnpm build`
+- **Crawler:** confere a sintaxe e os imports do Python
+
+Depois de um merge na `main` com os três verdes, o job **Deploy do backend** publica a imagem em `ghcr.io/<dono>/<repo>-backend` com as tags `latest` e `sha-<commit>`. Se o segredo `RENDER_DEPLOY_HOOK` estiver configurado em *Settings → Secrets and variables → Actions*, ele também avisa o Render para fazer o deploy da imagem nova. O crawler continua sendo rodado à mão (`./sincronizar-uira.sh`).
