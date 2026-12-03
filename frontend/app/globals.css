@@ -3,6 +3,7 @@
 @theme {
   --color-fundo: #1b1018;
   --color-fundo-elevado: #2a1622; /* faixas e esqueletos de carregamento */
+  --color-faixa: #12080e; /* barra institucional do topo */
   --color-superficie: #321a29; /* cards, campos, caixas */
   --color-superficie-hover: #432335;
 
@@ -14,6 +15,7 @@
   /* Bordas */
   --color-borda: #604052;
   --color-borda-forte: #76516b;
+  --color-borda-campo: #93707f; /* contorno de inputs/selects: 3:1 com o fundo (WCAG 1.4.11) */
 
   /* Textos */
   --color-texto: #fff9f3; /* principal */
@@ -58,3 +60,54 @@ body {
   color: var(--color-texto);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/*
+ * Alto contraste: o botão da barra do topo põe a classe no <html>.
+ * Como toda classe da paleta lê a variável (bg-fundo = var(--color-fundo)),
+ * trocar as variáveis aqui troca as cores do site inteiro.
+ */
+html.alto-contraste {
+  --color-fundo: #000;
+  --color-fundo-elevado: #000;
+  --color-faixa: #000;
+  --color-superficie: #000;
+  --color-superficie-hover: #1f1f1f;
+  --color-vinho-escuro: #000;
+  --color-vinho: #000;
+  --color-vinho-claro: #1f1f1f;
+  --color-borda: #fff;
+  --color-borda-forte: #fff;
+  --color-borda-campo: #fff;
+  --color-texto: #fff;
+  --color-texto-claro: #fff;
+  --color-texto-suave: #fff;
+  --color-texto-discreto: #fff;
+  --color-dourado: #ff0;
+  --color-dourado-claro: #ff0;
+  --color-foco: #0ff;
+  --color-botao: #ff0;
+  --color-botao-hover: #fff;
+  --color-botao-texto: #000;
+  --color-erro: #ff8a8a;
+  --color-erro-claro: #ff8a8a;
+  --color-sucesso: #6f6;
+  --color-cabecalho: #000;
+  --color-cabecalho-borda: #fff;
+  --color-cabecalho-botao: #000;
+  --color-cabecalho-botao-hover: #1f1f1f;
+  --color-cabecalho-texto: #fff;
+  --color-cabecalho-ativo: #ff0;
+  --color-cabecalho-detalhe: #ff0;
+  --color-cabecalho-foco: #0ff;
+}
+
+/* Imagens e degradês só de enfeite somem; o texto fica direto sobre o preto */
+html.alto-contraste [data-decorativo] {
+  display: none;
+}
+
+/* Links de texto sublinhados, para não depender só da cor */
+html.alto-contraste main a:not([class*="rounded"]) {
+  text-decoration: underline;
+}
+
