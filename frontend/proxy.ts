@@ -10,7 +10,9 @@ import {
 } from "@/lib/sessao"
 
 // Páginas abertas a quem não entrou. Todo o resto exige login.
-const PAGINAS_PUBLICAS = ["/login", "/cadastro"]
+const PAGINAS_PUBLICAS = ["/login", "/cadastro", "/esqueci-senha"]
+// abertas logado ou nao
+const PAGINAS_ABERTAS = ["/redefinir-senha"]
 
 // Roda antes de cada página:
 // - sem sessão: manda para /login (e volta para a página pedida depois de entrar)
@@ -43,8 +45,12 @@ export async function proxy(request: NextRequest) {
   const publica = PAGINAS_PUBLICAS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
   let resposta: NextResponse
 
+  const aberta = PAGINAS_ABERTAS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+
   if (pathname === "/") {
     resposta = NextResponse.redirect(new URL(logado ? "/catalogo" : "/login", request.url))
+  } else if (aberta) {
+    resposta = NextResponse.next()
   } else if (publica) {
     resposta = logado
       ? NextResponse.redirect(new URL("/catalogo", request.url))
