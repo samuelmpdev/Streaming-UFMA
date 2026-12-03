@@ -25,7 +25,7 @@ export default function CampoFormulario({
         className={`rounded-lg border bg-fundo px-3 py-2.5 text-texto outline-none transition-colors placeholder:text-texto-discreto focus:ring-2 focus:ring-foco/30 ${
           erro
             ? "border-erro"
-            : "border-borda focus:border-dourado"
+            : "border-borda-campo focus:border-dourado"
         }`}
         {...props}
       />

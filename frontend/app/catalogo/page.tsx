@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import CatalogoGrade from "@/components/CatalogoGrade";
 import TrilhoMidias from "@/components/TrilhoMidias";
@@ -17,25 +16,15 @@ type Props = {
 
 export default async function CatalogoPage({ searchParams }: Props) {
   const { genero } = await searchParams
-  // Sempre montada na hora do pedido: sem isso, o build gravaria a página com os dados de exemplo
   // (o backend não está de pé durante o build). Os dados em si vêm do cache de 60s do getMidias.
   await connection()
   const { midias } = await carregarMidias()
-  // A grade só precisa de título, pôster, ano e gênero: sinopse e ficha técnica ficam no servidor
   const resumos = midias.map(resumir)
   const trilhos = montarTrilhos(resumos)
 
   return (
     <main className="min-h-screen bg-fundo text-texto">
       <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-10 sm:px-8 lg:px-12">
-        <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-texto-suave">
-          <Link href="/" className="hover:underline">
-            Início
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="font-semibold text-texto">Catálogo</span>
-        </nav>
-
         <span className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-dourado">
           <span aria-hidden="true" className="h-0.5 w-5 bg-dourado" />
           Catálogo audiovisual
