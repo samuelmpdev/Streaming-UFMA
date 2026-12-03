@@ -90,7 +90,8 @@ export async function enviarAuthParaBackend<T>(
     }
   }
 
-  if (corpo === null) {
+  // 202/204 vem sem corpo
+  if (corpo === null && resposta.status !== 202 && resposta.status !== 204) {
     return {
       ok: false,
       status: 502,
