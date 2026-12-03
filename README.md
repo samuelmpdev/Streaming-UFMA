@@ -34,6 +34,17 @@ O Compose constrói e inicia o backend e o frontend. Mantenha o comando rodando.
 
 O site exige login: quem não entrou é levado para `/login` (e, depois de entrar, volta para a página que tentou abrir). A conta é criada em `/cadastro`. A sessão fica em dois cookies HttpOnly: o `accessToken` vale 15 minutos e o `refreshToken` 7 dias. Quando o primeiro vence, o `frontend/proxy.ts` pede um novo ao backend (`POST /usuario/refresh`) sem pedir a senha de novo. O botão **Sair** fica no topo do catálogo.
 
+## Esqueci minha senha
+
+O link de redefinição vale 30 minutos e só pode ser usado uma vez. O e-mail sai pelo Google Apps Script (`MAIL_RELAY_URL` e `MAIL_RELAY_SECRET`) ou, se preferir, por SMTP (`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` e `MAIL_FROM`, fora do `.env.example`). Sem nenhum dos dois, o link aparece no log do backend.
+
+Para publicar o Apps Script:
+
+1. Em [script.google.com](https://script.google.com), crie um projeto com a conta que vai enviar e cole o [`apps-script/enviar-email.gs`](apps-script/enviar-email.gs)
+2. Troque o `SEGREDO` por uma senha sua (a mesma vai em `MAIL_RELAY_SECRET`)
+3. Implantar → Nova implantação → App da Web, executar como **Eu** e acesso **Qualquer pessoa**
+4. A URL que termina em `/exec` vai em `MAIL_RELAY_URL`
+
 ## Testar a API com Swagger
 
 Abra o Swagger UI e use `POST /usuario/register` para cadastrar uma conta, depois `POST /usuario/login` para obter o token de acesso. Clique em **Authorize** e informe o token para chamar as operações protegidas, identificadas pelo cadeado. O Swagger adiciona o prefixo `Bearer` automaticamente.

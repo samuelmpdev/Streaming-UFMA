@@ -43,7 +43,9 @@ public class SecurityConfig {
                                 HttpMethod.POST,
                                 "/usuario/register",
                                 "/usuario/login",
-                                "/usuario/refresh")
+                                "/usuario/refresh",
+                                "/usuario/esqueci-senha",
+                                "/usuario/redefinir-senha")
                         .permitAll()
                         .requestMatchers("/error")
                         .permitAll()

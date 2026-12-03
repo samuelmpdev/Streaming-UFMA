@@ -17,11 +17,12 @@ interface Erros {
 
 interface LoginFormProps {
   contaCriada?: boolean
+  senhaRedefinida?: boolean
   // Página que a pessoa tentou abrir antes de ser mandada para o login (vem do ?destino=)
   destino?: string
 }
 
-export default function LoginForm({ contaCriada = false, destino }: LoginFormProps) {
+export default function LoginForm({ contaCriada = false, senhaRedefinida = false, destino }: LoginFormProps) {
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [senha, setSenha] = useState("")
@@ -67,6 +68,15 @@ export default function LoginForm({ contaCriada = false, destino }: LoginFormPro
         </p>
       )}
 
+      {senhaRedefinida && !erros.geral && (
+        <p
+          role="status"
+          className="rounded-lg border border-dourado/35 bg-dourado/10 px-3 py-2 text-sm text-texto"
+        >
+          Senha alterada! Entre com a nova senha.
+        </p>
+      )}
+
       <CampoFormulario
         id="email"
         rotulo="E-mail"
@@ -87,6 +97,13 @@ export default function LoginForm({ contaCriada = false, destino }: LoginFormPro
         onChange={(e) => setSenha(e.target.value)}
         erro={erros.senha}
       />
+
+      <Link
+        href="/esqueci-senha"
+        className="-mt-2 self-end text-sm font-semibold text-dourado hover:underline"
+      >
+        Esqueci minha senha
+      </Link>
 
       {erros.geral && (
         <p role="alert" className="text-sm text-erro">

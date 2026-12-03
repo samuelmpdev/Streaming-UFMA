@@ -14,11 +14,14 @@ import org.springframework.security.core.Authentication;
 import com.lab_prog.streaming.dtos.usuario.AlterarSenhaRequest;
 import com.lab_prog.streaming.dtos.usuario.AtualizarPerfilRequest;
 import com.lab_prog.streaming.dtos.usuario.CadastroUsuarioRequest;
+import com.lab_prog.streaming.dtos.usuario.EsqueciSenhaRequest;
 import com.lab_prog.streaming.dtos.usuario.LoginRequest;
 import com.lab_prog.streaming.dtos.usuario.LoginResponse;
+import com.lab_prog.streaming.dtos.usuario.RedefinirSenhaRequest;
 import com.lab_prog.streaming.dtos.usuario.RefreshRequest;
 import com.lab_prog.streaming.dtos.usuario.RefreshResponse;
 import com.lab_prog.streaming.dtos.usuario.UsuarioResponse;
+import com.lab_prog.streaming.services.RecuperacaoSenhaService;
 import com.lab_prog.streaming.services.UsuarioService;
 
 import jakarta.validation.Valid;
@@ -28,15 +31,30 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
-
 @RestController
 @RequestMapping("/usuario")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
+    private final RecuperacaoSenhaService recuperacaoSenhaService;
 
-    public UsuarioController(UsuarioService usuarioService){
+    public UsuarioController(UsuarioService usuarioService, RecuperacaoSenhaService recuperacaoSenhaService){
         this.usuarioService = usuarioService;
+        this.recuperacaoSenhaService = recuperacaoSenhaService;
+    }
+
+    @PostMapping("/esqueci-senha")
+    public ResponseEntity<Void> esqueciSenha(@Valid @RequestBody EsqueciSenhaRequest request) {
+        recuperacaoSenhaService.solicitar(request.email());
+
+        return ResponseEntity.accepted().build();
+    }
+
+    @PostMapping("/redefinir-senha")
+    public ResponseEntity<Void> redefinirSenha(@Valid @RequestBody RedefinirSenhaRequest request) {
+        recuperacaoSenhaService.redefinir(request.token(), request.novaSenha());
+
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/register")
