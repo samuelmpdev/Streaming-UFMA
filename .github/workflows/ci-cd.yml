@@ -3,6 +3,7 @@ name: CI/CD
 # CI: roda em todo PR para a main e em todo push na main.
 # CD: só depois de um push na main com o CI verde, publica a imagem do backend no GHCR
 # e, se o segredo RENDER_DEPLOY_HOOK existir, pede para o Render fazer o deploy dela.
+# se o deploy da vercel falhar o backend nao sobe
 on:
   pull_request:
     branches: [main]
@@ -71,9 +72,43 @@ jobs:
       - run: python -m compileall -q uira_crawler
       - run: python -c "import uira_crawler.config, uira_crawler.extrair, uira_crawler.normalizar"
 
+  # espera o status "Vercel" do commit (a vercel faz o deploy sozinha pela integracao)
+  vercel:
+    name: Vercel (deploy do frontend)
+    needs: [backend, frontend, crawler]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      statuses: read
+    steps:
+      - name: Esperar a Vercel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          fim=$((SECONDS + 900))
+          while :; do
+            # o primeiro da lista e o mais recente
+            linha=$(gh api "repos/$REPO/commits/$SHA/statuses" \
+              --jq '[.[] | select(.context == "Vercel")][0] // empty | "\(.state) \(.target_url)"')
+            estado=${linha%% *}
+            case "$estado" in
+              success) echo "vercel ok: ${linha#* }"; exit 0 ;;
+              failure|error) echo "::error::deploy da vercel falhou: ${linha#* }"; exit 1 ;;
+            esac
+            if [ "$SECONDS" -ge "$fim" ]; then
+              echo "::error::vercel nao terminou em 15 min"
+              exit 1
+            fi
+            echo "vercel: ${estado:-sem status}, esperando"
+            sleep 20
+          done
+
   deploy:
     name: Deploy do backend
-    needs: [backend, frontend, crawler]
+    needs: [vercel]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
