@@ -4,6 +4,8 @@ services:
       context: ./backend
       dockerfile: Dockerfile.dev
     env_file: .env
+    environment:
+      SWAGGER_ENABLED: "true"
     ports:
       - "8080:8080"
     develop:
