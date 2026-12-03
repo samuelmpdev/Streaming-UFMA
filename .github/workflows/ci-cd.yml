@@ -137,5 +137,9 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
       - name: Avisar o Render
-        if: env.RENDER_DEPLOY_HOOK != ''
-        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "::error::falta o segredo RENDER_DEPLOY_HOOK, o render nao foi avisado"
+            exit 1
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
