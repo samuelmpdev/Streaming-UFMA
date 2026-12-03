@@ -26,7 +26,7 @@ function normalizar(texto: string) {
     return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 }
 
-const estiloCampo = "min-h-[42px] min-w-[150px] rounded-md border border-borda bg-superficie px-3 text-sm text-texto outline-none focus-visible:ring-2 focus-visible:ring-foco"
+const estiloCampo = "min-h-[42px] min-w-[150px] rounded-md border border-borda-campo bg-superficie px-3 text-sm text-texto outline-none focus-visible:ring-2 focus-visible:ring-foco"
 const estiloRotulo = "text-[11px] font-extrabold text-texto-suave"
 
 export default function CatalogoGrade({ midias, generoInicial = "" }: Props) {

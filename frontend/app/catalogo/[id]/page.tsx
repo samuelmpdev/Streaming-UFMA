@@ -61,6 +61,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                     <img
                         src={imagemFundo}
                         alt=""
+                        data-decorativo
                         aria-hidden="true"
                         className="absolute inset-0 h-full w-full object-cover object-[center_43%] opacity-80"
                     />
@@ -68,6 +69,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
                 <div
                     aria-hidden="true"
+                    data-decorativo
                     className="absolute inset-0"
                     style={{
                         background:
@@ -75,13 +77,9 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                     }}
                 />
 
-                <div className="relative mx-auto flex min-h-[480px] w-full max-w-[1470px] items-center px-4 sm:min-h-[510px] sm:px-8 lg:px-12">
+                <div className="relative mx-auto flex min-h-[480px] w-full max-w-[1470px] items-center justify-between gap-10 px-4 sm:min-h-[510px] sm:px-8 lg:px-12">
                     <div className="max-w-[690px] py-10 sm:pb-20 sm:pt-16">
                         <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-texto-claro">
-                            <Link href="/" className="hover:underline">
-                                Início
-                            </Link>
-                            <span aria-hidden="true">/</span>
                             <Link href="/catalogo" className="hover:underline">
                                 Catálogo
                             </Link>
@@ -132,13 +130,22 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                             <BotoesListaMidia midiaId={midia.midiaId} />
                             <Link
                                 href="/catalogo"
-                                className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md border border-texto/45 bg-vinho/45 px-5 text-[12px] font-extrabold text-cabecalho backdrop-blur transition hover:-translate-y-0.5 hover:bg-vinho-claro/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                                className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md border border-texto/45 bg-vinho/45 px-5 text-[12px] font-extrabold text-texto backdrop-blur transition hover:-translate-y-0.5 hover:bg-vinho-claro/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                             >
                                 <IconeVoltar />
                                 Voltar ao catálogo
                             </Link>
                         </div>
                     </div>
+
+                    {imagemFundo && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                            src={imagemFundo}
+                            alt={`Pôster de ${midia.titulo}`}
+                            className="hidden aspect-[3/4] w-[220px] flex-none rounded-lg border-2 border-borda object-cover lg:w-[280px] sm:[.alto-contraste_&]:block"
+                        />
+                    )}
                 </div>
             </section>
 

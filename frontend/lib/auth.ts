@@ -67,3 +67,19 @@ export async function cadastrarUsuario(
     "Não foi possível criar a conta.",
   )
 }
+
+export async function pedirRedefinicaoSenha(email: string): Promise<void> {
+  await enviarRequisicaoAuth<{ ok: true }>(
+    "/api/auth/esqueci-senha",
+    { email: email.trim() },
+    "Não foi possível enviar o link. Tente novamente.",
+  )
+}
+
+export async function redefinirSenha(token: string, novaSenha: string): Promise<void> {
+  await enviarRequisicaoAuth<{ ok: true }>(
+    "/api/auth/redefinir-senha",
+    { token, novaSenha },
+    "Não foi possível redefinir a senha. Tente novamente.",
+  )
+}

@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import BotaoSair from "@/components/BotaoSair";
-
-const SEM_CABECALHO = ["/login", "/cadastro"]
+import { semMenu } from "@/lib/rotas";
 
 type ItemMenu = {
     href: string
@@ -29,10 +28,10 @@ export default function Cabecalho() {
     const pathname = usePathname()
     const [aberto, setAberto] = useState(false)
 
-    if (SEM_CABECALHO.some((rota) => pathname.startsWith(rota))) return null
+    if (semMenu(pathname)) return null
 
     return (
-        <header className="sticky top-0 z-50 border-b border-cabecalho-borda bg-cabecalho shadow-[0_6px_20px_rgba(36,5,23,.09)]">
+        <header id="menu" tabIndex={-1} className="sticky top-0 outline-none z-50 border-b border-cabecalho-borda bg-cabecalho shadow-[0_6px_20px_rgba(36,5,23,.09)]">
             <div className="mx-auto flex h-[70px] w-full max-w-[1470px] items-center gap-6 px-4 sm:h-[84px] sm:px-8 lg:px-12">
                 <Link
                     href="/catalogo"

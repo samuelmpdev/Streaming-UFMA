@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import BarraNavegacao from "@/components/BarraNavegacao";
 import CatalogoGrade from "@/components/CatalogoGrade";
@@ -18,11 +17,9 @@ type Props = {
 
 export default async function CatalogoPage({ searchParams }: Props) {
   const { genero } = await searchParams
-  // Sempre montada na hora do pedido: sem isso, o build gravaria a página com os dados de exemplo
   // (o backend não está de pé durante o build). Os dados em si vêm do cache de 60s do getMidias.
   await connection()
   const { midias } = await carregarMidias()
-  // A grade só precisa de título, pôster, ano e gênero: sinopse e ficha técnica ficam no servidor
   const resumos = midias.map(resumir)
   const trilhos = montarTrilhos(resumos)
 
