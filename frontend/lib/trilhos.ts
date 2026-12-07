@@ -5,6 +5,12 @@ export type Trilho = {
     subtitulo: string
     midias: MidiaResumo[]
     genero?: string
+    semVerTodos?: boolean
+}
+
+type Vitrines = {
+    destaques?: MidiaResumo[]
+    emAlta?: MidiaResumo[]
 }
 
 const MINIMO_POR_TRILHO = 5
@@ -19,7 +25,7 @@ function maisRecentesPrimeiro(a: MidiaResumo, b: MidiaResumo) {
     return (b.dataLancamento ?? "").localeCompare(a.dataLancamento ?? "")
 }
 
-export function montarTrilhos(midias: MidiaResumo[]): Trilho[] {
+export function montarTrilhos(midias: MidiaResumo[], vitrines: Vitrines = {}): Trilho[] {
     const grupos = new Map<string, { midias: MidiaResumo[]; grafias: Map<string, number> }>()
 
     for (const midia of midias) {
@@ -53,5 +59,23 @@ export function montarTrilhos(midias: MidiaResumo[]): Trilho[] {
         midias: midias.filter((m) => m.dataLancamento).sort(maisRecentesPrimeiro).slice(0, MAXIMO_POR_TRILHO),
     }
 
-    return [recentes, ...trilhosGenero].filter((t) => t.midias.length >= MINIMO_POR_TRILHO)
+    const vitrinesDoTopo: Trilho[] = [
+        {
+            titulo: "Destaques",
+            subtitulo: "Escolhas da curadoria",
+            midias: (vitrines.destaques ?? []).slice(0, MAXIMO_POR_TRILHO),
+            semVerTodos: true,
+        },
+        {
+            titulo: "Em alta",
+            subtitulo: "Os mais assistidos",
+            midias: (vitrines.emAlta ?? []).slice(0, MAXIMO_POR_TRILHO),
+            semVerTodos: true,
+        },
+    ].filter((t) => t.midias.length > 0)
+
+    return [
+        ...vitrinesDoTopo,
+        ...[recentes, ...trilhosGenero].filter((t) => t.midias.length >= MINIMO_POR_TRILHO),
+    ]
 }

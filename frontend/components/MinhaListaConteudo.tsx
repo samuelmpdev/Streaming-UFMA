@@ -116,7 +116,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
         {Array.from({ length: 6 }).map((_, idx) => (
           <div
             key={idx}
-            className="aspect-[3/4] animate-pulse rounded-lg bg-[#321a29]"
+            className="aspect-[3/4] animate-pulse rounded-lg bg-superficie"
           />
         ))}
       </div>
@@ -125,24 +125,24 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
 
   if (naoAutenticado) {
     return (
-      <div className="mt-8 flex flex-col items-center gap-3 rounded-xl border border-[#e9bd79]/25 bg-[#321a29] px-6 py-16 text-center">
-        <h2 className="text-2xl font-bold text-[#fff9f3]">
+      <div className="mt-8 flex flex-col items-center gap-3 rounded-xl border border-dourado/25 bg-superficie px-6 py-16 text-center">
+        <h2 className="text-2xl font-bold text-texto">
           Entre para ver suas listas e avaliações
         </h2>
-        <p className="max-w-md text-sm leading-relaxed text-[#d5bec8]">
+        <p className="max-w-md text-sm leading-relaxed text-texto-suave">
           Salve filmes e séries para assistir depois, marque seus favoritos e acompanhe
           todas as suas avaliações em estrelas.
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-3">
           <Link
             href="/login"
-            className="rounded-md bg-[#eac38b] px-5 py-2.5 text-sm font-extrabold text-[#421a2d] transition hover:bg-[#f5d6a9]"
+            className="rounded-md bg-botao px-5 py-2.5 text-sm font-extrabold text-botao-texto transition hover:bg-botao-hover"
           >
             Entrar na minha conta
           </Link>
           <Link
             href="/catalogo"
-            className="rounded-md border border-[#604052] bg-[#1b1018] px-5 py-2.5 text-sm font-bold text-[#fff9f3] transition hover:bg-[#432335]"
+            className="rounded-md border border-borda bg-fundo px-5 py-2.5 text-sm font-bold text-texto transition hover:bg-superficie-hover"
           >
             Explorar catálogo
           </Link>
@@ -158,7 +158,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
       <div
         role="tablist"
         aria-label="Seções da sua biblioteca"
-        className="mt-8 flex flex-wrap gap-2 border-y border-[#604052] py-4"
+        className="mt-8 flex flex-wrap gap-2 border-y border-borda py-4"
       >
         <BotaoAba
           ativo={aba === "MINHA_LISTA"}
@@ -181,7 +181,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
       </div>
 
       {erro && (
-        <p role="alert" className="mt-4 text-sm text-[#f87171]">
+        <p role="alert" className="mt-4 text-sm text-erro">
           {erro}
         </p>
       )}
@@ -197,7 +197,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
                   <div className="mt-2.5 flex items-center gap-2">
                     <Link
                       href={`/assistir/${item.midiaId}`}
-                      className="flex-1 rounded-md bg-[#eac38b] px-2.5 py-1.5 text-center text-[11px] font-extrabold text-[#421a2d] transition hover:bg-[#f5d6a9]"
+                      className="flex-1 rounded-md bg-botao px-2.5 py-1.5 text-center text-[11px] font-extrabold text-botao-texto transition hover:bg-botao-hover"
                     >
                       Assistir
                     </Link>
@@ -205,7 +205,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
                       type="button"
                       disabled={removendo}
                       onClick={() => aoRemoverItem(item.midiaId, item.tipo)}
-                      className="rounded-md border border-[#604052] bg-[#321a29] px-2.5 py-1.5 text-[11px] font-bold text-[#d5bec8] transition hover:border-[#f87171]/60 hover:text-[#f87171] disabled:opacity-50"
+                      className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 text-[11px] font-bold text-texto-suave transition hover:border-erro/60 hover:text-erro disabled:opacity-50"
                     >
                       {removendo ? "..." : "Remover"}
                     </button>
@@ -235,7 +235,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
             return (
               <div key={avaliacao.midiaId} className="flex flex-col">
                 <MidiaCard midia={avaliacao.midia} />
-                <div className="mt-2.5 flex flex-col gap-2 rounded-lg border border-[#604052] bg-[#321a29]/60 p-2.5">
+                <div className="mt-2.5 flex flex-col gap-2 rounded-lg border border-borda bg-superficie/60 p-2.5">
                   <div className="flex items-center justify-between gap-1">
                     <div
                       className="flex items-center gap-0.5"
@@ -253,11 +253,10 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
                           <svg
                             viewBox="0 0 24 24"
                             aria-hidden="true"
-                            className={`h-4 w-4 ${
-                              estrela <= avaliacao.nota
-                                ? "text-[#ffcb70]"
-                                : "text-[#604052]"
-                            }`}
+                            className={`h-4 w-4 ${estrela <= avaliacao.nota
+                                ? "text-dourado"
+                                : "text-borda"
+                              }`}
                             fill={estrela <= avaliacao.nota ? "currentColor" : "none"}
                             stroke="currentColor"
                             strokeWidth={1.8}
@@ -271,7 +270,7 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
                       type="button"
                       disabled={ocupada}
                       onClick={() => aoRemoverAvaliacao(avaliacao.midiaId)}
-                      className="text-[11px] font-semibold text-[#b69ca8] hover:text-[#f87171] disabled:opacity-50"
+                      className="text-[11px] font-semibold text-texto-discreto hover:text-erro disabled:opacity-50"
                     >
                       Excluir
                     </button>
@@ -308,17 +307,15 @@ function BotaoAba({
       role="tab"
       aria-selected={ativo}
       onClick={onClick}
-      className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${
-        ativo
-          ? "bg-[#eac38b] text-[#421a2d]"
-          : "border border-[#604052] bg-[#321a29] text-[#d5bec8] hover:bg-[#432335] hover:text-[#fff9f3]"
-      }`}
+      className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${ativo
+          ? "bg-botao text-botao-texto"
+          : "border border-borda bg-superficie text-texto-suave hover:bg-superficie-hover hover:text-texto"
+        }`}
     >
       <span>{rotulo}</span>
       <span
-        className={`rounded-full px-2 py-0.5 text-[11px] ${
-          ativo ? "bg-[#421a2d]/15 text-[#421a2d]" : "bg-[#1b1018] text-[#e9bd79]"
-        }`}
+        className={`rounded-full px-2 py-0.5 text-[11px] ${ativo ? "bg-botao-texto/15 text-botao-texto" : "bg-fundo text-dourado"
+          }`}
       >
         {quantidade}
       </span>
@@ -334,12 +331,12 @@ function EstadoVazio({
   descricao: string
 }) {
   return (
-    <div className="mt-7 flex flex-col items-center gap-2 rounded-xl border border-dashed border-[#604052] px-5 py-20 text-center text-[#d5bec8]">
-      <h2 className="text-2xl font-bold text-[#fff9f3]">{titulo}</h2>
+    <div className="mt-7 flex flex-col items-center gap-2 rounded-xl border border-dashed border-borda px-5 py-20 text-center text-texto-suave">
+      <h2 className="text-2xl font-bold text-texto">{titulo}</h2>
       <p className="max-w-sm text-sm leading-relaxed">{descricao}</p>
       <Link
         href="/catalogo"
-        className="mt-3 rounded-md bg-[#eac38b] px-5 py-3 text-sm font-extrabold text-[#421a2d] transition hover:bg-[#f5d6a9]"
+        className="mt-3 rounded-md bg-botao px-5 py-3 text-sm font-extrabold text-botao-texto transition hover:bg-botao-hover"
       >
         Explorar catálogo
       </Link>

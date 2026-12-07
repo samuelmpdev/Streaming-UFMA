@@ -109,28 +109,27 @@ export default function AvaliacaoEstrelas({ midiaId, compacto = false }: Props) 
 
   return (
     <div
-      className={`rounded-xl border border-[#604052] bg-[#321a29]/75 ${
-        compacto ? "p-4" : "p-5 sm:p-6"
-      }`}
+      className={`rounded-xl border border-borda bg-superficie/75 ${compacto ? "p-4" : "p-5 sm:p-6"
+        }`}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+          <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
             Avaliação da comunidade
           </span>
           <div className="mt-1.5 flex items-baseline gap-2.5">
-            <span className="inline-flex items-center gap-1.5 text-2xl font-extrabold text-[#fff9f3]">
-              <IconeEstrela preenchida className="h-5 w-5 text-[#ffcb70]" />
+            <span className="inline-flex items-center gap-1.5 text-2xl font-extrabold text-texto">
+              <IconeEstrela preenchida className="h-5 w-5 text-dourado" />
               {carregando ? "..." : mediaFormatada}
             </span>
-            <span className="text-xs text-[#b69ca8]">/ 5</span>
-            <span className="text-xs text-[#d5bec8]">· {textoTotal}</span>
+            <span className="text-xs text-texto-discreto">/ 5</span>
+            <span className="text-xs text-texto-suave">· {textoTotal}</span>
           </div>
         </div>
 
         <div className="flex flex-col items-start gap-1.5 sm:items-end">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-[#d5bec8]">
+            <span className="text-xs font-semibold text-texto-suave">
               {resumo.minhaNota ? `Sua nota: ${resumo.minhaNota}/5` : "Avalie esta produção:"}
             </span>
             {resumo.minhaNota && (
@@ -138,7 +137,7 @@ export default function AvaliacaoEstrelas({ midiaId, compacto = false }: Props) 
                 type="button"
                 onClick={aoRemoverNota}
                 disabled={salvando}
-                className="text-[11px] font-semibold text-[#b69ca8] underline-offset-2 hover:text-[#fff9f3] hover:underline disabled:opacity-50"
+                className="text-[11px] font-semibold text-texto-discreto underline-offset-2 hover:text-texto hover:underline disabled:opacity-50"
               >
                 Remover
               </button>
@@ -165,13 +164,12 @@ export default function AvaliacaoEstrelas({ midiaId, compacto = false }: Props) 
                   disabled={salvando}
                   onMouseEnter={() => setNotaHover(nota)}
                   onClick={() => aoSelecionarNota(nota)}
-                  className="rounded p-1 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded p-1 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <IconeEstrela
                     preenchida={preenchida}
-                    className={`h-6 w-6 transition-colors ${
-                      preenchida ? "text-[#ffcb70]" : "text-[#604052] hover:text-[#e9bd79]/70"
-                    }`}
+                    className={`h-6 w-6 transition-colors ${preenchida ? "text-dourado" : "text-borda hover:text-dourado/70"
+                      }`}
                   />
                 </button>
               )
@@ -181,16 +179,16 @@ export default function AvaliacaoEstrelas({ midiaId, compacto = false }: Props) 
       </div>
 
       {precisaLogin && (
-        <p role="status" className="mt-3 text-xs text-[#ffefdb]">
+        <p role="status" className="mt-3 text-xs text-texto-claro">
           Entre na sua conta para avaliar esta produção.{" "}
-          <Link href="/login" className="font-bold text-[#e9bd79] hover:underline">
+          <Link href="/login" className="font-bold text-dourado hover:underline">
             Fazer login
           </Link>
         </p>
       )}
 
       {erro && (
-        <p role="alert" className="mt-3 text-xs text-[#f87171]">
+        <p role="alert" className="mt-3 text-xs text-erro">
           {erro}
         </p>
       )}

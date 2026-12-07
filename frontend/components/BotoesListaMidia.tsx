@@ -79,11 +79,10 @@ export default function BotoesListaMidia({ midiaId, compacto = false }: Props) {
           onClick={() => alternar("MINHA_LISTA")}
           disabled={carregandoTipo !== null}
           aria-pressed={naMinhaLista}
-          className={`inline-flex ${classeAltura} items-center gap-2 rounded-md border font-extrabold backdrop-blur transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70] disabled:cursor-not-allowed disabled:opacity-60 ${
-            naMinhaLista
-              ? "border-[#e9bd79] bg-[#e9bd79]/20 text-[#ffcb70]"
-              : "border-[#ffedde]/45 bg-[#3f1527]/45 text-[#fffaf6] hover:bg-[#69243e]/60"
-          }`}
+          className={`inline-flex ${classeAltura} items-center gap-2 rounded-md border font-extrabold backdrop-blur transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:opacity-60 ${naMinhaLista
+              ? "border-dourado bg-dourado/20 text-dourado"
+              : "border-texto/45 bg-vinho/45 text-texto hover:bg-vinho-claro/60"
+            }`}
         >
           <IconeLista marcada={naMinhaLista} />
           {carregandoTipo === "MINHA_LISTA"
@@ -98,11 +97,10 @@ export default function BotoesListaMidia({ midiaId, compacto = false }: Props) {
           onClick={() => alternar("FAVORITOS")}
           disabled={carregandoTipo !== null}
           aria-pressed={nosFavoritos}
-          className={`inline-flex ${classeAltura} items-center gap-2 rounded-md border font-extrabold backdrop-blur transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb70] disabled:cursor-not-allowed disabled:opacity-60 ${
-            nosFavoritos
-              ? "border-[#e9bd79] bg-[#e9bd79]/20 text-[#ffcb70]"
-              : "border-[#ffedde]/45 bg-[#3f1527]/45 text-[#fffaf6] hover:bg-[#69243e]/60"
-          }`}
+          className={`inline-flex ${classeAltura} items-center gap-2 rounded-md border font-extrabold backdrop-blur transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:opacity-60 ${nosFavoritos
+              ? "border-dourado bg-dourado/20 text-dourado"
+              : "border-texto/45 bg-vinho/45 text-texto hover:bg-vinho-claro/60"
+            }`}
         >
           <IconeCoracao preenchido={nosFavoritos} />
           {carregandoTipo === "FAVORITOS"
@@ -114,16 +112,16 @@ export default function BotoesListaMidia({ midiaId, compacto = false }: Props) {
       </div>
 
       {precisaLogin && (
-        <p role="status" className="text-xs text-[#ffefdb]">
+        <p role="status" className="text-xs text-texto-claro">
           Entre na sua conta para salvar em Minha Lista ou Favoritos.{" "}
-          <Link href="/login" className="font-bold text-[#e9bd79] hover:underline">
+          <Link href="/login" className="font-bold text-dourado hover:underline">
             Fazer login
           </Link>
         </p>
       )}
 
       {erro && (
-        <p role="alert" className="text-xs text-[#f87171]">
+        <p role="alert" className="text-xs text-erro">
           {erro}
         </p>
       )}

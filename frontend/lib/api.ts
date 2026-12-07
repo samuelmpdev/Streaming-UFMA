@@ -1,7 +1,7 @@
 import { Midia } from "@/types/midia";
 
 export function obterBaseApiUrl(): string {
-  return process.env.API_URL ?? "http://localhost:8080";
+    return process.env.API_URL ?? "http://localhost:8080";
 }
 
 // O catálogo só muda quando o importador roda, então a lista fica em cache no servidor do Next por 60s:
@@ -30,6 +30,31 @@ export async function getMidia(id: string): Promise<Midia | undefined> {
     if (resposta.status >= 400 && resposta.status < 500) return undefined
     if (!resposta.ok) {
         throw new Error(`Erro ao buscar mídia ${id}: ${resposta.status}`)
+    }
+
+    return resposta.json()
+}
+
+// "Em alta" muda a cada vídeo aberto, mas um minuto de atraso não faz diferença para uma vitrine
+export async function getEmAlta(limite = 15): Promise<Midia[]> {
+    const resposta = await fetch(`${obterBaseApiUrl()}/contents/trending?limit=${limite}`, {
+        next: { revalidate: SEGUNDOS_CACHE_CATALOGO },
+    })
+
+    if (!resposta.ok) {
+        throw new Error(`Erro ao buscar mídias em alta: ${resposta.status}`)
+    }
+
+    return resposta.json()
+}
+
+export async function getDestaques(): Promise<Midia[]> {
+    const resposta = await fetch(`${obterBaseApiUrl()}/contents/featured`, {
+        next: { revalidate: SEGUNDOS_CACHE_CATALOGO },
+    })
+
+    if (!resposta.ok) {
+        throw new Error(`Erro ao buscar destaques: ${resposta.status}`)
     }
 
     return resposta.json()

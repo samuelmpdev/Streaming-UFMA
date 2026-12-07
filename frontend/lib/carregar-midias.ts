@@ -1,4 +1,4 @@
-import { getMidia, getMidias, getRecomendacoes } from "@/lib/api";
+import { getDestaques, getEmAlta, getMidia, getMidias, getRecomendacoes } from "@/lib/api";
 import { midiasExemplo } from "@/lib/mock-midias";
 import { recomendarPorGeneroEDirecao } from "@/lib/recomendacoes";
 import { Midia } from "@/types/midia";
@@ -16,6 +16,26 @@ export async function carregarMidias(): Promise<{ midias: Midia[]; usandoExemplo
   }
 
   return { midias: midiasExemplo, usandoExemplo: true }
+}
+
+// As duas vitrines do topo do catálogo. Se o backend falhar, a barra simplesmente não aparece.
+export async function carregarVitrines(): Promise<{ destaques: Midia[]; emAlta: Midia[] }> {
+  const [destaques, emAlta] = await Promise.all([
+    getDestaques().catch((erro) => {
+      console.error(erro)
+      return []
+    }),
+    getEmAlta(15).catch((erro) => {
+      console.error(erro)
+      return []
+    }),
+  ])
+
+  return {
+    destaques,
+    // O /trending devolve os mais vistos mesmo que ninguém tenha visto nada: sem views, não é "em alta"
+    emAlta: emAlta.filter((m) => (m.visualizacoes ?? 0) > 0),
+  }
 }
 
 // Busca só a mídia pedida; se o backend estiver fora, procura nos dados de exemplo
