@@ -25,7 +25,8 @@ public record MidiaResponse(
         String urlVideo,
         String classificacaoIndicativa,
         String uf,
-        Map<String, String> fichaTecnica
+        Map<String, String> fichaTecnica,
+        long visualizacoes
 ) {
     /** Converte uma entidade Midia para o DTO de resposta. */
     public static MidiaResponse from(Midia midia) {
@@ -52,7 +53,8 @@ public record MidiaResponse(
                 urlVideo,
                 midia.getClassificacaoIndicativa(),
                 midia.getUf(),
-                midia.getFichaTecnica() != null ? midia.getFichaTecnica() : Map.of()
+                midia.getFichaTecnica() != null ? midia.getFichaTecnica() : Map.of(),
+                midia.getVisualizacoes()
         );
     }
 }

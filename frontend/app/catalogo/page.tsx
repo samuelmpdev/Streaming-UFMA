@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import BarraNavegacao from "@/components/BarraNavegacao";
 import CatalogoGrade from "@/components/CatalogoGrade";

@@ -13,6 +13,7 @@ export type Midia = {
   classificacaoIndicativa?: string | null
   uf?: string | null
   fichaTecnica?: Record<string, string> | null
+  visualizacoes?: number
 }
 
 // O que a grade do catálogo precisa de cada mídia (bem menos dados para mandar ao navegador)

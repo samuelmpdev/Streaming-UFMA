@@ -6,7 +6,9 @@ import java.util.UUID;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.lab_prog.streaming.model.entities.Midia;
 import com.lab_prog.streaming.model.entities.StatusMidia;
@@ -20,8 +22,10 @@ public interface MidiaRepository extends JpaRepository<Midia, UUID>, JpaSpecific
     List<Midia> findByStatusOrderByDataLancamentoDesc(StatusMidia status, Pageable pageable);
 
     List<Midia> findByDestaqueTrueAndStatus(StatusMidia status); 
-    
-    List<Midia> findByStatusOrderByVisualizacoesDesc(StatusMidia status);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("UPDATE Midia m SET m.visualizacoes = m.visualizacoes + 1 WHERE m.midiaId = :id AND m.status = :status")
+    int incrementarVisualizacoes(@Param("id") UUID id, @Param("status") StatusMidia status);
 
     List<Midia> findByDataLancamentoBetweenAndStatusOrderByDataLancamentoDesc(
         LocalDate inicio,
