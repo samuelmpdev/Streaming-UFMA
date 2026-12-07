@@ -5,8 +5,10 @@ import type { MidiaResumo } from "@/types/midia";
 type Props = {
     midia: MidiaResumo
     prioridade?: boolean
-    origem?: "inicio" | "meio" | "fim"
+    origem?: Origem
 }
+
+export type Origem = "inicio" | "meio" | "fim"
 
 const CLASSE_ORIGEM = {
     inicio: "origin-left",

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AvaliacaoEstrelas from "@/components/AvaliacaoEstrelas";
-import BarraNavegacao from "@/components/BarraNavegacao";
 import BotoesListaMidia from "@/components/BotoesListaMidia";
 import MidiaCard from "@/components/MidiaCard";
 import { carregarDetalhesERecomendacoes, carregarMidia } from "@/lib/carregar-midias";
@@ -35,10 +34,8 @@ export default async function DetalhesMidiaPage({ params }: Props) {
     )
 
     return (
-        <div className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
-            <BarraNavegacao />
-            <main>
-                <section className="relative overflow-hidden bg-[#351023]">
+        <main className="min-h-screen bg-fundo text-texto">
+            <section className="relative overflow-hidden bg-vinho">
                 {imagemFundo && (
                     <img
                         src={imagemFundo}
@@ -137,13 +134,13 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                         <AvaliacaoEstrelas midiaId={midia.midiaId} />
 
                         <div>
-                            <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+                            <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
                                 Sobre a produção
                             </span>
                             <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">
                                 Sinopse
                             </h2>
-                            <p className="text-sm leading-[1.9] text-[#d5bec8]">
+                            <p className="text-sm leading-[1.9] text-texto-suave">
                                 {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
                             </p>
                         </div>
@@ -201,8 +198,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                     </section>
                 )}
             </div>
-            </main>
-        </div>
+        </main>
     )
 }
 

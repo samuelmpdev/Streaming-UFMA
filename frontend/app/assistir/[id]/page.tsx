@@ -7,7 +7,6 @@ import MidiaCard from "@/components/MidiaCard";
 import RegistrarVisualizacao from "@/components/RegistrarVisualizacao";
 import VideoPlayer, { PlayerCarregando } from "@/components/VideoPlayer";
 import AvaliacaoEstrelas from "@/components/AvaliacaoEstrelas";
-import BarraNavegacao from "@/components/BarraNavegacao";
 import BotoesListaMidia from "@/components/BotoesListaMidia";
 import { carregarMidia, carregarRecomendacoes } from "@/lib/carregar-midias";
 import { consultarEmbed } from "@/lib/eduplay";
@@ -37,7 +36,6 @@ export default async function AssistirPage({ params }: Props) {
 
   return (
     <>
-      <BarraNavegacao />
       <main className="min-h-screen bg-fundo text-texto">
         <section className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-12">
           <div className="mb-6 flex items-start justify-between gap-4 sm:items-center">
