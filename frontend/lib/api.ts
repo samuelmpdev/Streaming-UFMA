@@ -34,3 +34,17 @@ export async function getMidia(id: string): Promise<Midia | undefined> {
 
     return resposta.json()
 }
+
+export async function getRecomendacoes(id: string, limite = 6): Promise<Midia[]> {
+    const resposta = await fetch(
+        `${obterBaseApiUrl()}/contents/${encodeURIComponent(id)}/recommendations?limit=${limite}`,
+        { next: { revalidate: SEGUNDOS_CACHE_CATALOGO } },
+    )
+
+    if (resposta.status >= 400 && resposta.status < 500) return []
+    if (!resposta.ok) {
+        throw new Error(`Erro ao buscar recomendações de ${id}: ${resposta.status}`)
+    }
+
+    return resposta.json()
+}

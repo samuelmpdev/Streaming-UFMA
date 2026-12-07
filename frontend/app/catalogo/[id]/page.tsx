@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AvaliacaoEstrelas from "@/components/AvaliacaoEstrelas";
+import BarraNavegacao from "@/components/BarraNavegacao";
+import BotoesListaMidia from "@/components/BotoesListaMidia";
 import MidiaCard from "@/components/MidiaCard";
-import { carregarMidia, carregarMidias } from "@/lib/carregar-midias";
+import { carregarDetalhesERecomendacoes, carregarMidia } from "@/lib/carregar-midias";
 import { anoDe, formatarDuracaoSegundos, ROTULOS_FICHA, rotuloTipo } from "@/lib/formatar";
-import { Midia, resumir } from "@/types/midia";
+import { resumir } from "@/types/midia";
 
 type Props = {
     params: Promise<{ id: string }>
@@ -16,42 +19,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: midia ? `${midia.titulo} | UFMA Play` : "Produção não encontrada | UFMA Play" }
 }
 
-// Primeiro as do mesmo gênero, depois as do mesmo tipo. O ponto de partida varia com o id,
-// para cada página sugerir títulos diferentes em vez de sempre os mesmos seis.
-function buscarRelacionadas(midia: Midia, todas: Midia[]) {
-    const outras = todas.filter((m) => m.midiaId !== midia.midiaId)
-    const mesmoGenero = outras.filter((m) => m.generos.some((g) => midia.generos.includes(g)))
-    const ids = new Set(mesmoGenero.map((m) => m.midiaId))
-    const mesmoTipo = outras.filter((m) => m.tipo === midia.tipo && !ids.has(m.midiaId))
-
-    const semente = [...midia.midiaId].reduce((soma, c) => soma + c.charCodeAt(0), 0)
-    const girar = (lista: Midia[]) => {
-        if (lista.length === 0) return lista
-        const inicio = semente % lista.length
-        return [...lista.slice(inicio), ...lista.slice(0, inicio)]
-    }
-    return [...girar(mesmoGenero), ...girar(mesmoTipo)].slice(0, 6)
-}
-
 export default async function DetalhesMidiaPage({ params }: Props) {
     const { id } = await params
-    // As duas buscas saem juntas: a mídia pedida e a lista para as sugestões
-    const [midia, { midias }] = await Promise.all([carregarMidia(id), carregarMidias()])
+    // As duas buscas saem juntas: a mídia pedida e as recomendações por gênero e direção
+    const { midia, relacionadas } = await carregarDetalhesERecomendacoes(id, 6)
 
     if (!midia) notFound()
 
     const ano = anoDe(midia.dataLancamento)
     const rotulo = rotuloTipo(midia.tipo)
     const imagemFundo = midia.urlPoster
-    const relacionadas = buscarRelacionadas(midia, midias)
     const duracao = formatarDuracaoSegundos(midia.duracaoSegundos)
     const ficha = ROTULOS_FICHA.filter(([chave]) => midia.fichaTecnica?.[chave]).map(
         ([chave, rotuloFicha]) => [rotuloFicha, midia.fichaTecnica![chave]] as const,
     )
 
     return (
-        <main className="min-h-screen bg-fundo text-texto">
-            <section className="relative overflow-hidden bg-vinho">
+        <div className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
+            <BarraNavegacao />
+            <main>
+                <section className="relative overflow-hidden bg-[#351023]">
                 {imagemFundo && (
                     <img
                         src={imagemFundo}
@@ -114,7 +101,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                             )}
                         </div>
 
-                        <div className="mt-7 flex flex-wrap gap-3">
+                        <div className="mt-7 flex flex-wrap items-start gap-3">
                             <Link
                                 href={`/assistir/${midia.midiaId}`}
                                 className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md bg-botao px-5 text-[12px] font-extrabold text-botao-texto transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 focus-visible:ring-offset-vinho-escuro"
@@ -122,6 +109,7 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                                 <IconePlay />
                                 {midia.tipo === "Serie" ? "Assistir primeiro episódio" : "Assistir agora"}
                             </Link>
+                            <BotoesListaMidia midiaId={midia.midiaId} />
                             <Link
                                 href="/catalogo"
                                 className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md border border-texto/45 bg-vinho/45 px-5 text-[12px] font-extrabold text-texto backdrop-blur transition hover:-translate-y-0.5 hover:bg-vinho-claro/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
@@ -145,25 +133,35 @@ export default async function DetalhesMidiaPage({ params }: Props) {
 
             <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 sm:px-8 lg:px-12">
                 <div className="grid gap-6 pt-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] lg:gap-20 lg:pt-11">
-                    <section>
-                        <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
-                            Sobre a produção
-                        </span>
-                        <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">Sinopse</h2>
-                        <p className="text-sm leading-[1.9] text-texto-suave">
-                            {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
-                        </p>
+                    <section className="space-y-8">
+                        <AvaliacaoEstrelas midiaId={midia.midiaId} />
+
+                        <div>
+                            <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#e9bd79]">
+                                Sobre a produção
+                            </span>
+                            <h2 className="mb-4 mt-2 text-2xl font-bold tracking-tight">
+                                Sinopse
+                            </h2>
+                            <p className="text-sm leading-[1.9] text-[#d5bec8]">
+                                {midia.sinopse || "Sinopse ainda não cadastrada para esta produção."}
+                            </p>
+                        </div>
 
                         {ficha.length > 0 && (
                             <>
-                                <h2 className="mb-4 mt-10 text-2xl font-bold tracking-tight">Ficha técnica</h2>
+                                <h2 className="mb-4 mt-10 text-2xl font-bold tracking-tight">
+                                    Ficha técnica
+                                </h2>
                                 <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                                     {ficha.map(([rotuloFicha, valor]) => (
                                         <div key={rotuloFicha}>
                                             <dt className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-texto-discreto">
                                                 {rotuloFicha}
                                             </dt>
-                                            <dd className="text-sm leading-relaxed text-texto-claro">{valor}</dd>
+                                            <dd className="text-sm leading-relaxed text-texto-claro">
+                                                {valor}
+                                            </dd>
                                         </div>
                                     ))}
                                 </dl>
@@ -203,7 +201,8 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                     </section>
                 )}
             </div>
-        </main>
+            </main>
+        </div>
     )
 }
 

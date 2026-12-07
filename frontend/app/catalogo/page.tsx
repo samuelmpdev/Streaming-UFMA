@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
+import BarraNavegacao from "@/components/BarraNavegacao";
 import CatalogoGrade from "@/components/CatalogoGrade";
 import TrilhoMidias from "@/components/TrilhoMidias";
 import { carregarMidias } from "@/lib/carregar-midias";
@@ -23,8 +25,18 @@ export default async function CatalogoPage({ searchParams }: Props) {
   const trilhos = montarTrilhos(resumos)
 
   return (
-    <main className="min-h-screen bg-fundo text-texto">
-      <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-10 sm:px-8 lg:px-12">
+    <div className="min-h-screen bg-[#1b1018] text-[#fff9f3]">
+      <BarraNavegacao />
+      <main className="min-h-screen bg-fundo text-texto">
+        <div className="mx-auto w-full max-w-[1470px] px-4 pb-20 pt-10 sm:px-8 lg:px-12">
+          <nav aria-label="Trilha de navegação" className="mb-6 flex items-center gap-2 text-xs text-texto-suave">
+          <Link href="/" className="hover:underline">
+            Início
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-semibold text-texto">Catálogo</span>
+        </nav>
+
         <span className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-dourado">
           <span aria-hidden="true" className="h-0.5 w-5 bg-dourado" />
           Catálogo audiovisual
@@ -53,5 +65,6 @@ export default async function CatalogoPage({ searchParams }: Props) {
         </section>
       </div>
     </main>
+    </div>
   )
 }

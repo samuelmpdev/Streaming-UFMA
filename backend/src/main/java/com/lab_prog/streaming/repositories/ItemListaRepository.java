@@ -15,4 +15,7 @@ public interface ItemListaRepository extends JpaRepository<ItemLista, ItemListaI
 
     @Query("select i from ItemLista i where i.id.userId = :userId and i.id.tipo = :tipo order by i.adicionadoEm desc")
     List<ItemLista> listar(@Param("userId") UUID userId, @Param("tipo") TipoLista tipo);
+
+    @Query("select i from ItemLista i where i.id.userId = :userId order by i.adicionadoEm desc")
+    List<ItemLista> listarPorUsuario(@Param("userId") UUID userId);
 }
