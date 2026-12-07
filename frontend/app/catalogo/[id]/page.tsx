@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MidiaCard from "@/components/MidiaCard";
-import { carregarMidia, carregarMidias } from "@/lib/carregar-midias";
+import { carregarDetalhesERecomendacoes, carregarMidia } from "@/lib/carregar-midias";
 import { anoDe, formatarDuracaoSegundos, ROTULOS_FICHA, rotuloTipo } from "@/lib/formatar";
-import { Midia, resumir } from "@/types/midia";
+import { resumir } from "@/types/midia";
 
 type Props = {
     params: Promise<{ id: string }>
@@ -16,34 +16,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: midia ? `${midia.titulo} | UFMA Play` : "Produção não encontrada | UFMA Play" }
 }
 
-// Primeiro as do mesmo gênero, depois as do mesmo tipo. O ponto de partida varia com o id,
-// para cada página sugerir títulos diferentes em vez de sempre os mesmos seis.
-function buscarRelacionadas(midia: Midia, todas: Midia[]) {
-    const outras = todas.filter((m) => m.midiaId !== midia.midiaId)
-    const mesmoGenero = outras.filter((m) => m.generos.some((g) => midia.generos.includes(g)))
-    const ids = new Set(mesmoGenero.map((m) => m.midiaId))
-    const mesmoTipo = outras.filter((m) => m.tipo === midia.tipo && !ids.has(m.midiaId))
-
-    const semente = [...midia.midiaId].reduce((soma, c) => soma + c.charCodeAt(0), 0)
-    const girar = (lista: Midia[]) => {
-        if (lista.length === 0) return lista
-        const inicio = semente % lista.length
-        return [...lista.slice(inicio), ...lista.slice(0, inicio)]
-    }
-    return [...girar(mesmoGenero), ...girar(mesmoTipo)].slice(0, 6)
-}
-
 export default async function DetalhesMidiaPage({ params }: Props) {
     const { id } = await params
-    // As duas buscas saem juntas: a mídia pedida e a lista para as sugestões
-    const [midia, { midias }] = await Promise.all([carregarMidia(id), carregarMidias()])
+    // As duas buscas saem juntas: a mídia pedida e as recomendações por gênero e direção
+    const { midia, relacionadas } = await carregarDetalhesERecomendacoes(id, 6)
 
     if (!midia) notFound()
 
     const ano = anoDe(midia.dataLancamento)
     const rotulo = rotuloTipo(midia.tipo)
     const imagemFundo = midia.urlPoster
-    const relacionadas = buscarRelacionadas(midia, midias)
     const duracao = formatarDuracaoSegundos(midia.duracaoSegundos)
     const ficha = ROTULOS_FICHA.filter(([chave]) => midia.fichaTecnica?.[chave]).map(
         ([chave, rotuloFicha]) => [rotuloFicha, midia.fichaTecnica![chave]] as const,

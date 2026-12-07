@@ -3,11 +3,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import MidiaCard from "@/components/MidiaCard";
+import RegistrarVisualizacao from "@/components/RegistrarVisualizacao";
 import VideoPlayer, { PlayerCarregando } from "@/components/VideoPlayer";
-import { carregarMidia } from "@/lib/carregar-midias";
+import { carregarMidia, carregarRecomendacoes } from "@/lib/carregar-midias";
 import { consultarEmbed } from "@/lib/eduplay";
 import { anoDe, formatarDuracaoSegundos, rotuloTipo } from "@/lib/formatar";
-import { Midia } from "@/types/midia";
+import { Midia, resumir } from "@/types/midia";
 
 type Props = {
   params: Promise<{ id: string }>
@@ -50,6 +52,7 @@ export default async function AssistirPage({ params }: Props) {
         </div>
 
         {/* A página aparece na hora; só o quadro do player espera a resposta do EduPlay */}
+        <RegistrarVisualizacao midiaId={midia.midiaId} />
         <Suspense fallback={<PlayerCarregando poster={midia.urlPoster} />}>
           <PlayerDoFilme midia={midia} />
         </Suspense>
@@ -69,8 +72,34 @@ export default async function AssistirPage({ params }: Props) {
             Ver sinopse e ficha técnica
           </Link>
         </div>
+
+        <Suspense fallback={null}>
+          <RecomendacoesAssistir midia={midia} />
+        </Suspense>
       </section>
     </main>
+  )
+}
+
+async function RecomendacoesAssistir({ midia }: { midia: Midia }) {
+  const recomendadas = await carregarRecomendacoes(midia, 6)
+  if (recomendadas.length === 0) return null
+
+  return (
+    <section aria-labelledby="titulo-recomendadas" className="mx-auto mt-12 w-full max-w-[1120px]">
+      <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-dourado">
+        Mais para descobrir
+      </span>
+      <h2 id="titulo-recomendadas" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+        Recomendados para você
+      </h2>
+
+      <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-6">
+        {recomendadas.map((m) => (
+          <MidiaCard key={m.midiaId} midia={resumir(m)} />
+        ))}
+      </div>
+    </section>
   )
 }
 

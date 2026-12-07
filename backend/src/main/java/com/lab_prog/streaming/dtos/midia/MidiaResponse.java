@@ -21,6 +21,7 @@ public record MidiaResponse(
         String urlVideo,
         String classificacaoIndicativa,
         String uf,
-        Map<String, String> fichaTecnica
+        Map<String, String> fichaTecnica,
+        long visualizacoes
 ) {
 }
