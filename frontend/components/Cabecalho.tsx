@@ -24,13 +24,17 @@ function estaAtivo(pathname: string, item: ItemMenu) {
     )
 }
 
-export default function Cabecalho({ logado }: { logado: boolean }) {
+export default function Cabecalho({ logado, admin = false }: { logado: boolean; admin?: boolean }) {
     const pathname = usePathname()
     const [aberto, setAberto] = useState(false)
 
     if (semMenu(pathname)) return null
 
-    const itens = logado ? ITENS : ITENS.filter((item) => item.href === "/catalogo")
+    const itens = !logado
+        ? ITENS.filter((item) => item.href === "/catalogo")
+        : admin
+            ? [...ITENS, { href: "/admin", rotulo: "Admin" }]
+            : ITENS
     const loginHref = `/login?destino=${encodeURIComponent(pathname)}`
 
     return (

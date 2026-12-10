@@ -7,7 +7,7 @@ export const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 interface OpcoesProxy {
-  method?: "GET" | "POST" | "PUT" | "DELETE"
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
   body?: unknown
   permitirAnonimo?: boolean
   mensagemPadrao?: string
@@ -70,7 +70,9 @@ async function chamarBackend(
   accessToken?: string,
 ): Promise<Response> {
   const headers: Record<string, string> = {}
-  if (body !== undefined) {
+  const ehArquivo = body instanceof FormData
+  // com FormData o fetch monta o Content-Type sozinho (precisa do boundary)
+  if (body !== undefined && !ehArquivo) {
     headers["Content-Type"] = "application/json"
   }
   if (accessToken) {
@@ -80,7 +82,7 @@ async function chamarBackend(
   return fetch(`${obterBaseApiUrl()}${caminho}`, {
     method,
     headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body === undefined ? undefined : ehArquivo ? body : JSON.stringify(body),
     cache: "no-store",
   })
 }
