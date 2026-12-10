@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   adicionarNaLista,
   buscarStatusLista,
@@ -16,6 +17,7 @@ type Props = {
 }
 
 export default function BotoesListaMidia({ midiaId, compacto = false }: Props) {
+  const pathname = usePathname()
   const [naMinhaLista, setNaMinhaLista] = useState(false)
   const [nosFavoritos, setNosFavoritos] = useState(false)
   const [carregandoTipo, setCarregandoTipo] = useState<TipoLista | null>(null)
@@ -114,7 +116,7 @@ export default function BotoesListaMidia({ midiaId, compacto = false }: Props) {
       {precisaLogin && (
         <p role="status" className="text-xs text-texto-claro">
           Entre na sua conta para salvar em Minha Lista ou Favoritos.{" "}
-          <Link href="/login" className="font-bold text-dourado hover:underline">
+          <Link href={`/login?destino=${encodeURIComponent(pathname)}`} className="font-bold text-dourado hover:underline">
             Fazer login
           </Link>
         </p>
