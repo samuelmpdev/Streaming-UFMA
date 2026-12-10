@@ -17,7 +17,7 @@ export function idVideoEduplay(urlVideo: string | null | undefined): string | nu
 
 // Pergunta ao EduPlay se o vídeo pode ser embutido no nosso site. A resposta fica em cache por 1 hora:
 // quando a UFMA cadastrar o nosso domínio, o player passa a abrir aqui dentro sem mudar código.
-function urlPlayerUfma(id: string) {
+export function urlPlayerUfma(id: string) {
   return `https://${DOMINIO_PLAYER_UFMA}/public/player?videoId=${id}&cinemateca=true`
 }
 

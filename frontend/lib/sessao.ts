@@ -39,6 +39,18 @@ function expiracaoDoToken(token: string): number | null {
   }
 }
 
+// Só para a interface decidir o que mostrar: quem barra o admin de verdade é o backend
+export function papelDoToken(token: string | undefined): string {
+  if (!token) return "USER"
+  try {
+    const parte = token.split(".")[1]
+    const papel = JSON.parse(atob(parte.replace(/-/g, "+").replace(/_/g, "/"))).papel
+    return typeof papel === "string" ? papel : "USER"
+  } catch {
+    return "USER"
+  }
+}
+
 export function tokenValido(token: string | undefined, margemSegundos = MARGEM_RENOVACAO_SEGUNDOS): boolean {
   if (!token) return false
   const exp = expiracaoDoToken(token)

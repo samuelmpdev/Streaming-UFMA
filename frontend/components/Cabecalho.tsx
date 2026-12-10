@@ -24,11 +24,18 @@ function estaAtivo(pathname: string, item: ItemMenu) {
     )
 }
 
-export default function Cabecalho() {
+export default function Cabecalho({ logado, admin = false }: { logado: boolean; admin?: boolean }) {
     const pathname = usePathname()
     const [aberto, setAberto] = useState(false)
 
     if (semMenu(pathname)) return null
+
+    const itens = !logado
+        ? ITENS.filter((item) => item.href === "/catalogo")
+        : admin
+            ? [...ITENS, { href: "/admin", rotulo: "Admin" }]
+            : ITENS
+    const loginHref = `/login?destino=${encodeURIComponent(pathname)}`
 
     return (
         <header id="menu" tabIndex={-1} className="sticky top-0 outline-none z-50 border-b border-cabecalho-borda bg-cabecalho shadow-[0_6px_20px_rgba(36,5,23,.09)]">
@@ -45,7 +52,7 @@ export default function Cabecalho() {
                 </Link>
 
                 <nav aria-label="Navegação principal" className="hidden h-full flex-1 items-center gap-7 md:flex">
-                    {ITENS.map((item) => {
+                    {itens.map((item) => {
                         const ativo = estaAtivo(pathname, item)
                         return (
                             <Link
@@ -64,7 +71,24 @@ export default function Cabecalho() {
                 </nav>
 
                 <div className="ml-auto flex items-center gap-2">
-                    <BotaoSair className="hidden rounded-md border border-cabecalho-borda bg-cabecalho-botao px-4 py-2 text-xs font-bold text-cabecalho-ativo transition-colors hover:bg-cabecalho-botao-hover disabled:opacity-60 md:inline-flex" />
+                    {logado ? (
+                        <BotaoSair className="hidden rounded-md border border-cabecalho-borda bg-cabecalho-botao px-4 py-2 text-xs font-bold text-cabecalho-ativo transition-colors hover:bg-cabecalho-botao-hover disabled:opacity-60 md:inline-flex" />
+                    ) : (
+                        <>
+                            <Link
+                                href="/cadastro"
+                                className="hidden rounded-md px-3 py-2 text-xs font-bold text-cabecalho-ativo hover:underline md:inline-flex"
+                            >
+                                Criar conta
+                            </Link>
+                            <Link
+                                href={loginHref}
+                                className="inline-flex rounded-md bg-cabecalho-ativo px-4 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cabecalho-foco focus-visible:ring-offset-2"
+                            >
+                                Entrar
+                            </Link>
+                        </>
+                    )}
 
                     <button
                         type="button"
@@ -87,7 +111,7 @@ export default function Cabecalho() {
                     aria-label="Navegação principal"
                     className="flex flex-col border-t border-cabecalho-borda bg-cabecalho px-4 pb-5 pt-2 shadow-[0_19px_35px_rgba(47,9,27,.18)] md:hidden"
                 >
-                    {ITENS.map((item) => {
+                    {itens.map((item) => {
                         const ativo = estaAtivo(pathname, item)
                         return (
                             <Link
@@ -102,7 +126,17 @@ export default function Cabecalho() {
                             </Link>
                         )
                     })}
-                    <BotaoSair className="mt-2 rounded-md border border-cabecalho-borda bg-cabecalho-botao px-3 py-3 text-left text-sm font-bold text-cabecalho-ativo disabled:opacity-60" />
+                    {logado ? (
+                        <BotaoSair className="mt-2 rounded-md border border-cabecalho-borda bg-cabecalho-botao px-3 py-3 text-left text-sm font-bold text-cabecalho-ativo disabled:opacity-60" />
+                    ) : (
+                        <Link
+                            href="/cadastro"
+                            onClick={() => setAberto(false)}
+                            className="border-l-2 border-transparent px-3 py-3 text-sm font-bold text-cabecalho-texto"
+                        >
+                            Criar conta
+                        </Link>
+                    )}
                 </nav>
             )}
         </header>

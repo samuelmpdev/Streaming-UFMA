@@ -1,14 +1,12 @@
 "use client"
 
 import { useState } from "react";
-import type { SituacaoEmbed } from "@/lib/eduplay";
+import { idVideoEduplay, urlPlayerUfma } from "@/lib/eduplay";
 
 type Props = {
     src: string | null | undefined
     titulo: string
     poster?: string | null
-    // Se o EduPlay deixa embutir este vídeo no nosso domínio (consultado no servidor)
-    embed?: SituacaoEmbed
 }
 
 // Vídeos do UIRA ficam no EduPlay (RNP). O próprio player deles roda dentro de um iframe.
@@ -28,8 +26,7 @@ function ehArquivoDeVideo(src: string) {
 const moldura =
     "relative mx-auto aspect-video w-full max-w-[1120px] overflow-hidden rounded-md border border-borda-forte bg-black shadow-[0_18px_50px_rgba(17,4,12,.40)] sm:rounded-xl"
 
-export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
-    const [carregou, setCarregou] = useState(false)
+export default function VideoPlayer({ src, titulo, poster }: Props) {
     const [falhou, setFalhou] = useState(false)
 
     if (!src) {
@@ -46,71 +43,26 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
         )
     }
 
-    if (ehEmbedEduplay(src) && embed?.liberado === false) {
-        // O dono do vídeo ainda não liberou o nosso domínio no EduPlay: abre no player oficial da UFMA
+    if (ehEmbedEduplay(src)) {
+        // abre direto no player da UFMA, na mesma aba (la nao da para ter seta, so o voltar do navegador)
         return (
             <>
                 <div className={moldura}>
                     <Capa poster={poster} />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-                        {embed.urlPlayerUfma ? (
-                            <a
-                                href={embed.urlPlayerUfma}
-                                target="_blank"
-                                rel="noopener"
-                                className="inline-flex min-h-[52px] items-center gap-3 rounded-md bg-botao px-6 text-sm font-extrabold text-botao-texto shadow-lg transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
-                                    <path d="m8 5 12 7-12 7V5Z" />
-                                </svg>
-                                Assistir no player da UFMA
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        ) : (
-                            <p className="max-w-md text-sm font-bold text-texto">
-                                Este vídeo está temporariamente indisponível fora do UIRA.
-                            </p>
-                        )}
+                    <div className="absolute inset-0 flex items-center justify-center p-6">
+                        <a
+                            href={urlPlayerUfma(idVideoEduplay(src)!)}
+                            className="inline-flex min-h-[52px] items-center gap-3 rounded-md bg-botao px-6 text-sm font-extrabold text-botao-texto shadow-lg transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+                                <path d="m8 5 12 7-12 7V5Z" />
+                            </svg>
+                            Assistir
+                        </a>
                     </div>
                 </div>
                 <Aviso>
-                    O EduPlay (RNP) só exibe este vídeo dentro de sites cadastrados pela UFMA. Enquanto o nosso não é
-                    cadastrado, ele abre no player oficial da UFMA, em outra aba.
-                </Aviso>
-            </>
-        )
-    }
-
-    if (ehEmbedEduplay(src)) {
-        return (
-            <>
-                <div className={moldura}>
-                    {!carregou && (
-                        <div className="absolute inset-0">
-                            <PlayerCarregando poster={poster} />
-                        </div>
-                    )}
-                    <iframe
-                        src={src}
-                        title={`Player de vídeo: ${titulo}`}
-                        allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        onLoad={() => setCarregou(true)}
-                        className={`relative h-full w-full border-0 transition-opacity duration-300 ${carregou ? "opacity-100" : "opacity-0"}`}
-                    />
-                </div>
-                <Aviso>
-                    Vídeo exibido pelo player do <strong className="text-texto">EduPlay (RNP)</strong>. Use o botão de tela
-                    cheia no canto do player.
-                    {embed?.liberado == null && embed?.urlPlayerUfma && (
-                        <>
-                            {" "}Se o vídeo não abrir,{" "}
-                            <a href={embed.urlPlayerUfma} target="_blank" rel="noopener" className="font-bold text-dourado underline">
-                                assista no player da UFMA ↗
-                            </a>
-                            .
-                        </>
-                    )}
+                    O vídeo abre no player da UFMA (EduPlay), nesta mesma aba. Para voltar, use o botão voltar do navegador.
                 </Aviso>
             </>
         )
@@ -150,11 +102,9 @@ export default function VideoPlayer({ src, titulo, poster, embed }: Props) {
                 <div className="absolute inset-0 flex items-center justify-center">
                     <a
                         href={src}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="rounded-md bg-botao px-5 py-3 text-sm font-extrabold text-botao-texto hover:bg-botao-hover"
                     >
-                        Assistir na plataforma de origem ↗
+                        Assistir na plataforma de origem
                     </a>
                 </div>
             </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   avaliarMidia,
   buscarResumoAvaliacao,
@@ -18,6 +19,7 @@ type Props = {
 const NOTAS = [1, 2, 3, 4, 5] as const
 
 export default function AvaliacaoEstrelas({ midiaId, compacto = false }: Props) {
+  const pathname = usePathname()
   const [resumo, setResumo] = useState<ResumoAvaliacao>({
     midiaId,
     media: 0,
@@ -181,7 +183,7 @@ export default function AvaliacaoEstrelas({ midiaId, compacto = false }: Props) 
       {precisaLogin && (
         <p role="status" className="mt-3 text-xs text-texto-claro">
           Entre na sua conta para avaliar esta produção.{" "}
-          <Link href="/login" className="font-bold text-dourado hover:underline">
+          <Link href={`/login?destino=${encodeURIComponent(pathname)}`} className="font-bold text-dourado hover:underline">
             Fazer login
           </Link>
         </p>

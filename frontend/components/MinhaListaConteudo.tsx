@@ -195,12 +195,12 @@ export default function MinhaListaConteudo({ abaInicial = "MINHA_LISTA" }: Props
                 <div key={`${item.tipo}-${item.midiaId}`} className="flex flex-col">
                   <MidiaCard midia={item.midia} />
                   <div className="mt-2.5 flex items-center gap-2">
-                    <Link
-                      href={`/assistir/${item.midiaId}`}
+                    <a
+                      href={`/api/assistir/${item.midiaId}`}
                       className="flex-1 rounded-md bg-botao px-2.5 py-1.5 text-center text-[11px] font-extrabold text-botao-texto transition hover:bg-botao-hover"
                     >
                       Assistir
-                    </Link>
+                    </a>
                     <button
                       type="button"
                       disabled={removendo}

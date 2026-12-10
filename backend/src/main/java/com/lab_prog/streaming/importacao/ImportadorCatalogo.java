@@ -191,7 +191,8 @@ public class ImportadorCatalogo implements CommandLineRunner {
         filme.setUf(item.uf());
         filme.setTags(item.tags());
         filme.setFichaTecnica(item.fichaTecnica() == null ? null : new LinkedHashMap<>(item.fichaTecnica()));
-        filme.setStatus("INATIVA".equals(item.status()) ? StatusMidia.INATIVA : StatusMidia.ATIVA);
+        boolean inativa = "INATIVA".equals(item.status()) || filme.isDesativadaPeloAdmin();
+        filme.setStatus(inativa ? StatusMidia.INATIVA : StatusMidia.ATIVA);
         filme.setHashOrigem(item.hash());
         filme.setSincronizadoEm(Instant.now());
     }

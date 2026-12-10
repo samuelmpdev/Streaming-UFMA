@@ -31,7 +31,7 @@ O Compose não sobe Postgres: o backend usa o banco do `.env` e cria as tabelas 
 | `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` | Banco. No Supabase: *Connect → Session pooler* | sim |
 | `JWT_SECRET` | Assina o login. Gere com `openssl rand -base64 32` | sim |
 | `UIRA_BASE_URL`, `UIRA_PASSWORD` | Acesso ao UIRA, para puxar o catálogo | só para o catálogo |
-| `STORAGE_*` | Supabase Storage, onde ficam os pôsteres (*Storage → Settings → S3 Access Keys*) | só para o catálogo |
+| `STORAGE_*` | Supabase Storage, onde ficam os pôsteres (*Storage → Settings → S3 Access Keys*). O bucket tem que ser público | catálogo e envio de pôster pelo painel de admin (no Render também) |
 | `MAIL_RELAY_URL`, `MAIL_RELAY_SECRET` | Envio do e-mail de "esqueci minha senha" (Apps Script em `apps-script/`). Sem elas, o link sai no log do backend | não |
 | `FRONTEND_URL` | Endereço do site, usado no link do e-mail | não |
 

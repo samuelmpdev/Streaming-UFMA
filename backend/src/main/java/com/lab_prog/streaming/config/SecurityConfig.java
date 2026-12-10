@@ -55,6 +55,7 @@ public class SecurityConfig {
                                 "/contents/**",
                                 "/avaliacoes/midia/*")
                         .permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(
                         jwtAuthenticationFilter,

@@ -94,4 +94,9 @@ public class Midia {
     @Column(nullable = false, length = 20)
     @lombok.Builder.Default
     private StatusMidia status = StatusMidia.ATIVA;
+
+    // O admin desativou: a sincronizacao com a origem nao reativa
+    @Column(nullable = false)
+    @lombok.Builder.Default
+    private boolean desativadaPeloAdmin = false;
 }

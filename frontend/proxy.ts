@@ -5,17 +5,20 @@ import {
   DURACAO_ACCESS_SEGUNDOS,
   DURACAO_REFRESH_SEGUNDOS,
   cookieSessao,
+  papelDoToken,
   renovarSessao,
   tokenValido,
 } from "@/lib/sessao"
 
-// Páginas abertas a quem não entrou. Todo o resto exige login.
+// Telas de entrada: quem já está logado é mandado para o catálogo
 const PAGINAS_PUBLICAS = ["/login", "/cadastro", "/esqueci-senha"]
+// So estas exigem login. O resto (catalogo, detalhes, assistir) abre como convidado.
+const PAGINAS_PRIVADAS = ["/minha-lista", "/perfil", "/admin"]
 // abertas logado ou nao
 const PAGINAS_ABERTAS = ["/redefinir-senha"]
 
 // Roda antes de cada página:
-// - sem sessão: manda para /login (e volta para a página pedida depois de entrar)
+// - sem sessão em página privada: manda para /login (e volta para a página pedida depois de entrar)
 // - accessToken vencido (ou perto de vencer) mas refreshToken válido: renova sem pedir a senha
 // - já logado abrindo /login ou /cadastro: manda para o catálogo
 export async function proxy(request: NextRequest) {
@@ -25,6 +28,7 @@ export async function proxy(request: NextRequest) {
   const refreshToken = request.cookies.get(COOKIE_REFRESH)?.value
 
   let logado = tokenValido(accessToken)
+  let accessDaVez = accessToken
   let novosTokens: { accessToken: string; refreshToken: string } | null = null
   let sessaoInvalida = false
 
@@ -33,6 +37,7 @@ export async function proxy(request: NextRequest) {
     if (renovacao.ok) {
       novosTokens = renovacao
       logado = true
+      accessDaVez = renovacao.accessToken
       // A página que vai ser montada agora já enxerga o token novo
       request.cookies.set(COOKIE_ACCESS, renovacao.accessToken)
     } else {
@@ -46,19 +51,23 @@ export async function proxy(request: NextRequest) {
   let resposta: NextResponse
 
   const aberta = PAGINAS_ABERTAS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  const privada = PAGINAS_PRIVADAS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 
   if (pathname === "/") {
-    resposta = NextResponse.redirect(new URL(logado ? "/catalogo" : "/login", request.url))
+    resposta = NextResponse.redirect(new URL("/catalogo", request.url))
   } else if (aberta) {
-    resposta = NextResponse.next()
+    resposta = NextResponse.next({ request: { headers: request.headers } })
   } else if (publica) {
     resposta = logado
       ? NextResponse.redirect(new URL("/catalogo", request.url))
-      : NextResponse.next()
-  } else if (!logado) {
+      : NextResponse.next({ request: { headers: request.headers } })
+  } else if (privada && !logado) {
     const login = new URL("/login", request.url)
     login.searchParams.set("destino", `${pathname}${search}`)
     resposta = NextResponse.redirect(login)
+  } else if ((pathname === "/admin" || pathname.startsWith("/admin/")) && papelDoToken(accessDaVez) !== "ADMIN") {
+    // so admin entra; o backend confere de novo em cada chamada
+    resposta = NextResponse.redirect(new URL("/catalogo", request.url))
   } else {
     resposta = NextResponse.next({ request: { headers: request.headers } })
   }
