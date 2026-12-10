@@ -99,13 +99,14 @@ export default async function DetalhesMidiaPage({ params }: Props) {
                         </div>
 
                         <div className="mt-7 flex flex-wrap items-start gap-3">
-                            <Link
-                                href={`/assistir/${midia.midiaId}`}
+                            {/* <a> e nao Link: a rota registra a visualizacao, nao pode ser pre-carregada */}
+                            <a
+                                href={`/api/assistir/${midia.midiaId}`}
                                 className="inline-flex min-h-[47px] items-center gap-2.5 rounded-md bg-botao px-5 text-[12px] font-extrabold text-botao-texto transition hover:-translate-y-0.5 hover:bg-botao-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 focus-visible:ring-offset-vinho-escuro"
                             >
                                 <IconePlay />
                                 {midia.tipo === "Serie" ? "Assistir primeiro episódio" : "Assistir agora"}
-                            </Link>
+                            </a>
                             <BotoesListaMidia midiaId={midia.midiaId} />
                             <Link
                                 href="/catalogo"

@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import MidiaCard from "@/components/MidiaCard";
 import RegistrarVisualizacao from "@/components/RegistrarVisualizacao";
-import VideoPlayer, { PlayerCarregando } from "@/components/VideoPlayer";
+import VideoPlayer from "@/components/VideoPlayer";
 import AvaliacaoEstrelas from "@/components/AvaliacaoEstrelas";
 import BotoesListaMidia from "@/components/BotoesListaMidia";
 import { carregarMidia, carregarRecomendacoes } from "@/lib/carregar-midias";
-import { consultarEmbed } from "@/lib/eduplay";
 import { anoDe, formatarDuracaoSegundos, rotuloTipo } from "@/lib/formatar";
 import { Midia, resumir } from "@/types/midia";
 
@@ -56,9 +54,7 @@ export default async function AssistirPage({ params }: Props) {
 
           <RegistrarVisualizacao midiaId={midia.midiaId} />
 
-          <Suspense fallback={<PlayerCarregando poster={midia.urlPoster} />}>
-            <PlayerDoFilme midia={midia} />
-          </Suspense>
+          <VideoPlayer src={midia.urlVideo} titulo={midia.titulo} poster={midia.urlPoster} />
 
           <div className="mx-auto mt-2 flex w-full max-w-[1120px] flex-col gap-6 border-b border-borda py-6">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
@@ -113,16 +109,6 @@ async function RecomendacoesAssistir({ midia }: { midia: Midia }) {
       </div>
     </section>
   )
-}
-
-// O EduPlay só deixa embutir o vídeo nos domínios que o dono cadastrou: pergunta se o nosso está entre eles
-async function PlayerDoFilme({ midia }: { midia: Midia }) {
-  const cabecalhos = await headers()
-  const host = cabecalhos.get("x-forwarded-host") ?? cabecalhos.get("host") ?? "localhost:3000"
-  const protocolo = cabecalhos.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")
-  const embed = await consultarEmbed(midia.urlVideo, `${protocolo}://${host}`)
-
-  return <VideoPlayer src={midia.urlVideo} titulo={midia.titulo} poster={midia.urlPoster} embed={embed} />
 }
 
 function IconeVoltar() {

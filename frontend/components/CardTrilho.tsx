@@ -66,15 +66,15 @@ export default function CardTrilho({ midia, prioridade = false, origem = "meio" 
                         {detalhes && <p className="text-[10px] text-white/80">{detalhes}</p>}
 
                         <div className="mt-1.5 flex items-center gap-2">
-                            <Link
-                                href={`/assistir/${midia.midiaId}`}
+                            <a
+                                href={`/api/assistir/${midia.midiaId}`}
                                 aria-label={`Assistir ${midia.titulo}`}
                                 className="relative z-10 grid h-8 w-8 place-items-center rounded-full bg-botao text-botao-texto transition-colors hover:bg-botao-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
                             >
                                 <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-0.5 h-3.5 w-3.5 fill-current">
                                     <path d="m8 5 12 7-12 7V5Z" />
                                 </svg>
-                            </Link>
+                            </a>
                             <span className="grid h-8 w-8 place-items-center rounded-full border border-white/60 text-white" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                                     <path d="m6 9 6 6 6-6" />
