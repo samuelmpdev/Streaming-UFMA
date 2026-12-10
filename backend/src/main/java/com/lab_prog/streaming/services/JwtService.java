@@ -27,20 +27,25 @@ public class JwtService {
     }
 
     public String gerarAccessToken(String email) {
-        return gerarToken(email, "access", ACCESS_TOKEN_EXPIRATION);
+        return gerarAccessToken(email, "USER");
+    }
+
+    public String gerarAccessToken(String email, String papel) {
+        return gerarToken(email, "access", ACCESS_TOKEN_EXPIRATION, papel);
     }
 
     public String gerarRefreshToken(String email) {
-        return gerarToken(email, "refresh", REFRESH_TOKEN_EXPIRATION);
+        return gerarToken(email, "refresh", REFRESH_TOKEN_EXPIRATION, null);
     }
 
-    private String gerarToken(String email, String tipo, long validade) {
+    private String gerarToken(String email, String tipo, long validade, String papel) {
         Date agora = new Date();
         Date expiracao = new Date(agora.getTime() + validade);
 
         return Jwts.builder()
                 .subject(email)
                 .claim("token_type", tipo)
+                .claim("papel", papel)
                 .issuedAt(agora)
                 .expiration(expiracao)
                 .signWith(secretKey)
@@ -65,6 +70,17 @@ public class JwtService {
         return claims.getSubject();
     }
     
+    // Token antigo, sem o campo, vale como USER
+    public String papelDoAccessToken(String token) {
+        String papel = Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("papel", String.class);
+        return papel == null ? "USER" : papel;
+    }
+
     public String validarRefreshToken(String token) {
         var claims = Jwts.parser()
                 .verifyWith(secretKey)

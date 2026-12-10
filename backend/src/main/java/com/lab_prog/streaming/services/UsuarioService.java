@@ -65,7 +65,7 @@ public class UsuarioService {
             );
         }
 
-        String accToken = jwtService.gerarAccessToken(request.email());
+        String accToken = jwtService.gerarAccessToken(request.email(), usuario.getPapel());
         String refToken = jwtService.gerarRefreshToken(request.email());
         UsuarioResponse usuarioResponse = converterParaResponse(usuario);
 
@@ -86,7 +86,7 @@ public class UsuarioService {
                 HttpStatus.UNAUTHORIZED, "Credenciais inválidas"
             ));
 
-        String newAccessToken = jwtService.gerarAccessToken(usuario.getEmail());
+        String newAccessToken = jwtService.gerarAccessToken(usuario.getEmail(), usuario.getPapel());
 
         return new LoginResponse(newAccessToken, request.refreshToken(), converterParaResponse(usuario));
     }

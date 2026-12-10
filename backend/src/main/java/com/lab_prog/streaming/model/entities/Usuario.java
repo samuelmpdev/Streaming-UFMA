@@ -2,7 +2,6 @@ package com.lab_prog.streaming.model.entities;
 
 import java.util.UUID;
 
-import lombok.AllArgsConstructor;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +15,6 @@ import lombok.Setter;
 @Entity 
 @Setter 
 @Getter 
-@AllArgsConstructor 
 @NoArgsConstructor 
 public class Usuario {
     @Id 
@@ -34,6 +32,17 @@ public class Usuario {
     @NotBlank 
     @Column(name = "senha_hash", nullable = false, length = 255)
     private String senhaHash;
+
+    // USER ou ADMIN (admin e definido direto no banco)
+    @Column(nullable = false, length = 20)
+    private String papel = "USER";
+
+    public Usuario(UUID userId, String nome, String email, String senhaHash) {
+        this.userId = userId;
+        this.nome = nome;
+        this.email = email;
+        this.senhaHash = senhaHash;
+    }
 
     public Usuario(String nome, String email, String senha){
         this.nome = nome;

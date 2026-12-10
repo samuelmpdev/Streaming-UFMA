@@ -45,11 +45,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
             String email = jwtService.validarAccessToken(token);
+            boolean admin = "ADMIN".equals(jwtService.papelDoAccessToken(token));
 
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
                 var userDetails = User.withUsername(email)
                         .password("")
-                        .authorities("ROLE_USER")
+                        .authorities(admin ? new String[] {"ROLE_USER", "ROLE_ADMIN"} : new String[] {"ROLE_USER"})
                         .build();
 
                 var authentication = new UsernamePasswordAuthenticationToken(
